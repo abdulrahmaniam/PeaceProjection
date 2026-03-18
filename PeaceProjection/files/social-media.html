@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Traps — Peace Projection</title>
+  <link rel="shortcut icon" href="../Assets/FavIcon.png.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Karla:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111;
+      --surface2: #181818;
+      --surface3: #1e1e1e;
+      --border: #252525;
+      --border2: #2e2e2e;
+      --text: #e8e4dc;
+      --muted: #666;
+      --muted2: #888;
+      --accent: #c8a96e;
+      --accent2: #7a9e7e;
+      --danger: #c0544a;
+      --warn: #b8893a;
+      --tag-bg: #1c1c1c;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f0e8;
+      --surface: #ede8df;
+      --surface2: #e4ddd2;
+      --surface3: #ddd8ce;
+      --border: #cdc4b4;
+      --border2: #c0b8a8;
+      --text: #1a1714;
+      --muted: #8a7f72;
+      --muted2: #6a5f52;
+      --accent: #8a6a2a;
+      --accent2: #3d6b42;
+      --danger: #8b2e28;
+      --warn: #7a5a1a;
+      --tag-bg: #d8d2c8;
+    }
+
+    .discord-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #5865F2;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-family: 'Karla', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .discord-btn:hover {
+      opacity: .85;
+    }
+
+    .discord-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      transition: background .3s, color .3s;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 200;
+      backdrop-filter: blur(10px);
+    }
+
+    .home-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted2);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      background: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+
+    .home-btn:hover {
+      color: var(--accent);
+      background: var(--surface2);
+    }
+
+    .home-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .topbar-center {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .hero {
+      margin-top: 54px;
+      padding: 70px 24px 50px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .hero-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 6.5vw, 66px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted2);
+      max-width: 520px;
+      margin: 0 auto 30px;
+      line-height: 1.85;
+    }
+
+    .hero-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--accent);
+      margin: 0 auto;
+      opacity: .5;
+    }
+
+    .trap-count {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trap-count-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .1em;
+    }
+
+    .trap-count-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .trap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .trap-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color .25s, opacity .4s, transform .4s;
+    }
+
+    .trap-item:hover {
+      border-color: var(--border2);
+    }
+
+    .trap-item.open {
+      border-color: var(--accent);
+    }
+
+    .trap-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      color: var(--text);
+      transition: background .2s;
+    }
+
+    .trap-trigger:hover {
+      background: var(--surface2);
+    }
+
+    .trap-item.open .trap-trigger {
+      background: var(--surface2);
+    }
+
+    .trap-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trap-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .trap-tagline {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .trap-arrow {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .3s, background .2s;
+      color: var(--muted);
+    }
+
+    .trap-item.open .trap-arrow {
+      transform: rotate(180deg);
+      background: var(--accent);
+      color: #000;
+    }
+
+    .trap-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .trap-item.open .trap-body {
+      max-height: 9999px;
+    }
+
+    .sub-list {
+      padding: 0 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-item {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--surface2);
+      transition: border-color .2s;
+      margin-top: 2px;
+    }
+
+    .sub-item:hover {
+      border-color: var(--border2);
+    }
+
+    .sub-item.open {
+      border-color: var(--accent2);
+    }
+
+    .sub-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      color: var(--text);
+      transition: background .2s;
+    }
+
+    .sub-trigger:hover {
+      background: var(--surface3);
+    }
+
+    .sub-item.open .sub-trigger {
+      background: var(--surface3);
+    }
+
+    .sub-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--accent2);
+      letter-spacing: .1em;
+      min-width: 24px;
+    }
+
+    .sub-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sub-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sub-arrow {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .3s, background .2s;
+      color: var(--muted);
+    }
+
+    .sub-item.open .sub-arrow {
+      transform: rotate(180deg);
+      background: var(--accent2);
+      color: #000;
+    }
+
+    .sub-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .sub-item.open .sub-body {
+      max-height: 4000px;
+    }
+
+    .sub-content {
+      padding: 4px 18px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cb {
+      margin-top: 18px;
+    }
+
+    .cb p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .cb p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pt-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .pt-list li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      min-width: 14px;
+      margin-top: 3px;
+    }
+
+    .pt-list.w li::before {
+      color: var(--warn);
+    }
+
+    .pt-list.d li::before {
+      color: var(--danger);
+    }
+
+    .pt-list.g li::before {
+      color: var(--accent2);
+    }
+
+    .callout {
+      background: var(--surface3);
+      border-left: 3px solid var(--accent);
+      padding: 13px 16px;
+      border-radius: 0 5px 5px 0;
+      margin: 16px 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .callout.g {
+      border-color: var(--accent2);
+    }
+
+    .callout.d {
+      border-color: var(--danger);
+    }
+
+    .sh {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 18px 0 8px;
+    }
+
+    .ayah-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 16px 18px;
+      margin: 10px 0;
+    }
+
+    .ayah-ar {
+      font-size: 20px;
+      text-align: right;
+      direction: rtl;
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 2;
+      margin-bottom: 8px;
+    }
+
+    .ayah-tr {
+      font-size: 13.5px;
+      color: var(--muted2);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 5px;
+    }
+
+    .ayah-ref {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: .1em;
+    }
+
+    .hadith-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 18px;
+      margin: 10px 0;
+    }
+
+    .hadith-text {
+      font-size: 14.5px;
+      color: var(--text);
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 6px;
+    }
+
+    .hadith-src {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    .rt-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 18px 18px;
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .rt-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      color: var(--accent);
+      opacity: .2;
+      position: absolute;
+      top: 4px;
+      left: 12px;
+      line-height: 1;
+    }
+
+    .rt-block p {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.85;
+      padding-left: 6px;
+    }
+
+    .rt-block .anon {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding-left: 6px;
+    }
+
+    .benefit-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface3);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    .benefit-icon {
+      font-size: 18px;
+      min-width: 26px;
+    }
+
+    .benefit-info strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 2px;
+    }
+
+    .benefit-info span {
+      font-size: 13px;
+      color: var(--muted2);
+      line-height: 1.6;
+    }
+
+
+
+
+    .footer {
+      max-width: 820px;
+      margin: 20px auto 60px;
+      padding: 0 24px;
+    }
+
+    .footer-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    .fi {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .footer-inner p {
+      font-size: 14.5px;
+      color: var(--muted2);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 6px;
+    }
+
+    .footer-inner p strong {
+      color: var(--text);
+    }
+
+    .cl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .05em;
+      margin-top: 12px;
+    }
+
+    .trap-item {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .trap-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding: 50px 16px 36px;
+      }
+
+      .discord-btn span {
+        display: none;
+      }
+
+      .main,
+      .trap-count {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .topbar {
+        padding: 0 14px;
+      }
+
+      .topbar-center {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <button class="home-btn" onclick="window.location.href='index.html'">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 9.75L12 3l9 6.75V21a.75.75 0 01-.75.75H15.75A.75.75 0 0115 21v-5.25H9V21a.75.75 0 01-.75.75H3.75A.75.75 0 013 21V9.75z" />
+      </svg>
+      Home
+    </button>
+    <span class="topbar-center">PEACE PROJECTION / WOMEN & RESPECT</span>
+    <div class="topbar-right">
+      <a class="discord-btn" href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z" />
+        </svg>
+        <span>Reach out </span>
+      </a>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="hero-tag">PeaceProjection | Social Media </span>
+    <h1>Algorithms<br><em>Designed to Trap You</em></h1>
+    <p class="hero-sub">These aren't random side effects. They're features. Each one engineered to keep you inside,
+      spending time and attention that was never meant for them.</p>
+    <div class="hero-divider"></div>
+  </section>
+
+  <div class="trap-count">
+    <span class="trap-count-num">TRAPS DOCUMENTED</span>
+    <div class="trap-count-line"></div>
+  </div>
+
+  <main class="main">
+    <div class="trap-list" id="trapList"></div>
+  </main>
+
+  <div class="footer">
+    <div class="footer-inner">
+      <p><strong>We're humans, and humans make mistakes.</strong></p>
+      <p>This information is collected through real research and genuine care. Every claim has a source. If something's
+        wrong - tell us. We'd rather be corrected than comfortable.</p>
+      <p style="font-size:14.5px;color:var(--muted2);line-height:1.8;max-width:520px;margin:0 auto 6px;">The Discord is
+        where the real conversation happens. Your story, your questions, your experience. Come in.</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;">
+        <span class="cl">Reach out →</span>
+        <a href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener"
+          style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1px solid var(--border2);border-radius:6px;background:transparent;color:var(--text);font-family:'Karla',sans-serif;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;"
+          onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">
+          <svg width="16" height="13" viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z" />
+          </svg>
+          Join the server
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRAPS = [
+      {
+        name: 'Algorithm Traps',
+        tagline: 'The content that quietly rewires what you expect from real life.',
+        islamicTopic: "algorithmic content traps and curated feeds on social media — how Islam guides the heart to guard what it consumes, lowering the gaze (ghadd al-basar), protecting the mind from haram content, hayaa, and the concept of what we allow into our hearts",
+        sections: {
+          what: `<p>The Algorithm Trap is an automated system designed with one singular goal: to keep you staring at the screen for as long as possible.</p>
+<p>Every platform runs a prediction engine behind the scenes. It tracks everything: how long you pause on a post, what you rewatch, what you scroll past fast. Then it rebuilds your feed to maximize the one metric that matters to the platform — your time on screen. Not your wellbeing. Not your growth. Your time.</p>
+<div class="callout">You think you're choosing. You're not. You're being chosen for.
+Every pause. Every replay. Every late night. You are not the user. You are the product.
+</div>
+<p>By constantly filtering out the meaningful and pushing the addictive content, it creates a personalized content loop, often focused on romance edits, thirst traps, and brainrot that exploits your natural desires and curiosities. You aren't seeing what is best for your soul; you are seeing what the machine has calculated will make it hardest for you to look away.</p>`,
+          how: `<p class="sh">Engagement Optimization</p>
+<p>Every platform's algorithm is trained on one signal above all others: engagement. Time watched, likes, shares, comments. Content that provokes stronger reactions — anger, lust, fear, shock, longing — scores higher. So it gets pushed to more people. The feed self-selects for emotional extremity.</p>
+<p class="sh">The Filter Bubble</p>
+<p>The more you engage with a type of content, the more of it you see. Your feed narrows. You stop seeing things that challenge you. You start seeing only what confirms what you already believe, feel, or desire. This isn't accidental — it's how recommendation engines work. Your world shrinks and you don't notice.</p>
+<p class="sh">Personalized Rabbit Holes</p>
+<p>Algorithms don't just show you what you clicked before — they map where users like you went next, and guide you there. It's a path of escalation. Someone who watches fitness content gets shown more extreme body standards. Someone who watches relationship content gets shown more romantic fantasy. Step by step, deeper into a version of reality the algorithm built for you.</p>
+<p class="sh">Invisible Content Removal</p>
+<p>The algorithm doesn't just add — it removes. Content that doesn't generate engagement gets buried. Real, calm, useful information often underperforms compared to outrage and sensation. Your feed becomes systematically distorted toward whatever is most emotionally stimulating, not most truthful.</p>
+<div class="callout d">You think you chose what's in your feed. You didn't. You just kept reacting, and the algorithm took notes.</div>`,
+          signs: `<ul class="pt-list w">
+<li>Your feed seems to "know" your insecurities and surfaces content that pokes at them.</li>
+<li>You've found yourself watching content you're not sure how you got to.</li>
+<li>The same types of content keep appearing no matter how much you try to diversify.</li>
+<li>You feel like your feed understands you better than people in your life do — and that feels normal.</li>
+<li>You've noticed your views on certain topics shifting, and can't fully trace why.</li>
+<li>Content that used to feel intense now barely registers — you need more extreme versions.</li>
+<li>You feel like the world is more extreme, more divided, more dangerous than people around you seem to think.</li>
+</ul>`,
+          causes: `<p class="sh">The Trend Pressure</p>
+<p>Feeling a desperate, underlying anxiety to stay updated on every meme and trend just to feel "relevant" or "cool" in society, sacrificing your dignity for digital validation.</p>
+<p class="sh">The Leisure Trap</p>
+<p>Having neglected the daily Quran and the Sunnah acts that reward the soul, you are left with a dangerous amount of empty time that you don't know how to fill, so your default go-to is the same messy algorithm.</p>
+<p class="sh">The Void of the Heart</p>
+<p>We often turn to the scroll because of an internal emptiness. When we are bored, lonely, or stressed, we seek a "quick fix." Shaitan exploits this by offering a "cheap high" through romance edits or brainrot, tricking the soul into seeking comfort in the digital dunya rather than in the remembrance of Allah</p>
+<p class="sh">Cognitive Overload</p>
+<p> By flooding your brain with brainrotted, senseless, high-speed, chaotic content, the algorithm intentionally breaks your ability to focus. A mind that cannot focus for ten seconds on a video is a mind that will struggle to find Khushu (devotion) in a ten-minute prayer. This mental fog is exactly where Shaitan wants you: too tired to think, too distracted to repent, and too numb to feel the weight of your sins.</p>
+<div class="callout g">Awareness is the first defense. Once you know the system is shaping your feed around your reactions, you can start reacting less and choosing more.</div>`,
+          benefits: `<div class="benefit-row"><div class="benefit-info"><strong>Platforms</strong><span>Personalized feeds keep users on-app longer than any other feature. The algorithm is the core product. Every improvement to it is measured in minutes of additional daily usage multiplied by hundreds of millions of users.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Advertisers</strong><span>Behavioral targeting built on algorithmic data is the most valuable advertising product ever created. Your psychology — mapped by the algorithm — is sold to people who want to sell you things.</span></div></div>
+
+<div class="benefit-row"><div class="benefit-info"><strong>Content Farms</strong><span>Creators who 
+  understand algorithm mechanics produce content engineered to trigger the right signals — not to 
+  inform or entertain, but to game the system. Your feed fills with optimized manipulation.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>For Iman</strong><span>Follow the money. Every second you spend scrolling, someone is getting paid. Social media companies make their revenue from ads. More time on the app means more ads seen, which means more profit. It's that simple. Your attention is the product, and the price is your Iman.
+Advertisers buy access to your insecurities. The algorithm has profiled your weaknesses, allowing them to plant seeds of discontent in your heart.
+Content creators know that desire-triggering content like romantic edits and thirst traps gets boosted. They create it not for your benefit, but for the algorithm's reward, because the algorithm rewards them.
+Everyone in this chain profits. Except you.</span></div></div>`,
+          roadmap: `
+          <p>Realising the damage is only the first step; now, you must fight your way out. This is not a one-day fix. It is a slow, difficult climb that requires you to lean entirely on Allah. You must provide the effort, and He will provide the strength InshaAllah.</p>
+          <p class="sh">STEP 1 - Repentance</p>
+<p>Stop engaging with content you don't consciously choose. Don't like, don't comment, don't share unless you've actually thought about it. Every reaction is training data. Make it harder for the algorithm to build a profile on you.</p>
+<p class="sh">STEP 2 - Reclaiming Your Focus</p>
+<p>To stop the cycle, you must create physical and digital barriers. Start these concrete actions today:
+Audit the Damage: Use your phone’s screen time tools to see the raw numbers. Log your total daily time on your top three apps for one week. Facing the reality of your wasted hours is the first step toward reclaiming them.
+Curation Over Consumption: You are the architect of your algorithm. Unfollow or mute ten accounts today that trigger your desires or drain your spirit. If it doesn’t bring you closer to Allah, it doesn’t belong in your feed.
+Create Physical Friction: Make the trap harder to enter. Move all social media apps off your home screen and bury them in a folder on the last page of your phone. Deactivate your account. Delete the apps entirely if you have to.
+Time Blocking: Stop the "open-ended" scroll. Set two intentional times, for example, 12 PM and 6 PM, for only 20 minutes each. When the timer hits, the app closes.
+Aggressive Filtering: Use the tools the platform gives you. Report or mark "Not Interested" on every romance edit, thirst trap, or piece of brainrot you see. Do not linger. Do not "just watch one." Scroll past immediately and follow Deen blogs, scholars, or educational pages to force the algorithm to serve your soul, not your Nafs.
+Digital Curfew: Establish a "digital curfew" by placing your phone in a drawer or locker after Isha; the night was made for rest, not for the isolation of the scroll. Your willpower is lowest when you are alone, but remember that Allah is always watching. Do not trade the sacred stillness of the night for a midnight trap that only serves to darken your heart</p>
+<p class="sh">You cannot control the trends of the world, but you can control the gates of your own heart. Reclaim your gaze, control your social media feed, and give that time back to the One who gave it to you.</p>
+<p>Most platforms have tools to clear your watch history or reset recommendations. Use them. Then be deliberate about what you engage with from scratch. Build a feed you designed, not one that designed itself around your weak moments.</p>
+<p class="sh">Step 4 — Consume From Chosen Sources, Not Suggested Ones</p>
+<p>Bookmark specific creators, newsletters, or sites you trust. Go to them directly. This bypasses the recommendation engine entirely and puts you back in control of what enters your head.</p>
+<div class="callout g">You can't turn the algorithm off. But you can stop being a predictable subject for it to work on.</div>`,
+          islamic: `<p class="sh">Seeking Allah’s Reward</p>
+<p style="font-style: italic; font-size: 0.9em">“When they saw the fanfare along with the caravan, they ˹almost all˺ flocked to it, leaving you ˹O Prophet˺ standing ˹on the pulpit˺. Say, “What is with Allah is far better than amusement and merchandise. And Allah is the Best Provider.”  (Quran 62:11)</p>
+<p>The verse admonishes those who once abandoned the Friday sermon and attended some trade activity.</p>
+<p class="sh">Transformation Starts Within</p>
+<p  style="font-style: italic; font-size: 0.9em" >“Indeed, Allah would never change a people’s state ˹of favour˺ until they change their own state ˹of faith˺.” (Quran 13:11)</p>
+<p class="sh">Dua for When You Feel the Urge to Sin</p>
+<p>قَالَ رَبِّ ٱلسِّجْنُ أَحَبُّ إِلَىَّ مِمَّا يَدْعُونَنِىٓ إِلَيْهِ ۖ وَإِلَّا تَصْرِفْ عَنِّى كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ  وَأَكُن مِّنَ ٱلْجَـٰهِلِينَ  </p>
+<p  style="font-style: italic; font-size: 0.9em" >“Joseph prayed, “My Lord! I would rather be in jail than do what they invite me to. And if You do not turn their cunning away from me, I might yield to them and fall into ignorance.” (Quran 12:33)</p>
+<div class="callout g"> “O you who have believed, do not follow the footsteps of Satan. And whoever follows the footsteps of Satan – indeed, he enjoins immorality and wrongdoing. And if not for the favor of Allah upon you and His mercy, not one of you would have been pure, ever, but Allah purifies whom He wills, and Allah is Hearing and Knowing.”<p style="font-size: 0.9em"> Surah Nur (24:21)</p></div>`,
+
+        }
+      },
+      {
+        name: 'Doomscrolling',
+        tagline: 'You came for news. You stayed for the anxiety.',
+        islamicTopic: "doomscrolling and consuming negative news excessively — how Islam guides the believer to protect their mental state, manage anxiety (tawakkul), avoid despair, and not be overwhelmed by worldly events",
+        sections: {
+          what: `
+          <p class="sh">What Is This Trap?</p>
+          <p>The Doomscrolling Trap is the frictionless, infinite feed designed to eliminate any psychological "stopping cues." Like a Digital Treadmill, it gives you the sensation of moving, your eyes are racing, your brain is processing, and your thumb is working, but you are staying in the same place. It is a state of Virtual Vagrancy, where you wander through other people’s highlights, opinions, outfit-of-the-day</p>
+<p>get-ready-with-me, and jokes without a destination. Unlike the Algorithm Trap, which targets what you like, the Doomscroll Trap targets your willpower reservoir. It is designed to exhaust your decision-making muscles so that by the time you realize you should stop, you are too mentally depleted to actually to do it.
+</p>
+<p class="sh">Negativity Bias</p>
+<p>Humans are wired to pay more attention to negative information than positive — survival-relevant for our ancestors. Algorithms know this and deliberately surface negative content because it generates more engagement.</p>
+<p class="sh">Illusion of Control</p>
+<p>Consuming information about a crisis feels like doing something about it. It isn't. But the feeling of "staying informed" quiets the anxiety temporarily — until the next headline hits.</p>
+<div class="callout d">Doomscrolling doesn't make you more informed. It makes you more anxious, less functional, and more dependent on the feed.</div>`,
+          how: `<p class="sh">How It Works</p>
+<p>Imagine standing at a buffet where the plates are the size of a coin. You take one tiny bite, it’s gone, and you immediately reach for the next. Because the bites of content (a 5-second meme, a 10-second edit) are so small, your brain never feels full. You are consuming thousands of calories of data, but your soul is starving for actual meaning.</p>
+<p>Each piece of negative content triggers a small hit of anxiety. Your brain starts craving that hit, and the feed obliges with more. It's a cycle of seeking relief through consumption that only leads to more anxiety and more consumption.</p>
+<p>Spiritually, this induces a state of Ghaflah (heedlessness). The machine lulls your mind into a passive, trance-like state where you are neither resting nor being productive. You are simply existing in a digital waiting room. Shaitan loves this trap because it doesn’t require him to tempt you with a major sin; he simply steals your most valuable, non-renewable asset, a.k.a your time. By keeping you perpetually distracted by trivialities, he ensures you never have the quiet moments required for self-reflection, deep thought, or the remembrance of Allah.</p>
+  
+  `,
+
+          signs: `<ul class="pt-list w">
+            <p>Because the content isn't necessarily "bad," we easily justify the habit. Watch for these signs to see if you have fallen into the Endless Scroll Trap:</p>
+
+            <p class="sh">1. The Content Blur </p>
+<p>     If someone snatched your phone and asked, "What were the last three things you saw?", you would have absolutely no idea. </p>
+            <p class="sh">2. The "Doorway Effect" </p>
+<p>    Entering a room to do something productive, checking your phone for a second, and completely forgetting why you entered the room in the first place.
+  </p>
+            <p class="sh">3. Desensitizing </p>
+<p>Not feeling happy when you see something good, or sad when you see something cruel, just a neutral, numb swipe-up reflex.
+     </p>
+            <p class="sh">4. The "Just One More" Lie </p>
+<p>   Telling yourself "just one more video" or "just until the clock hits a round number (like 3:00 PM)," only to break that promise repeatedly.
+   </p>
+            <p class="sh">5. Physical Paralysis  </p>
+<p>   Ignoring basic physical needs, delaying meals, holding in the need to use the restroom, or sitting in uncomfortable positions until your body aches, simply because you cannot put the phone down.
+   </p>
+            <p class="sh">6. Delayed Obligations </p>
+<p>   Pushing your Salah to the absolute last possible minute, rushing through it without Khushu (focus), just to get back to your phone.
+   </p>
+            <p class="sh">7. Unconscious Opening </p>
+<p>    Unlocking your phone to check an important message or email, and finding your thumb has automatically opened Instagram or TikTok without your brain even registering the decision.  </p>
+            <p class="sh">8. The Post-Scroll Slump </p>
+<p>  A heavy feeling in your chest and eyes the moment the screen goes black, like a sudden crash after a sugar high.
+   </p> 
+   `,
+          causes: `
+   <p class="sh">1. The Completion Bias </p>
+<p> Our souls are designed to seek a final destination, Allah and the Akhirah. The infinite scroll hijacks this innate drive for the end, trapping you in a loop of seeking a conclusion in a world that never stops. You are searching for a sense of completion in a digital void that has no peaceful end.
+
+  </p>
+   <p class="sh">2. Decision Fatigue  </p>
+<p> Every time you scroll, you make a micro-decision: "Do I watch this or skip it?" After 500 scrolls, your brain is exhausted. This is why it’s so hard to get up and pray Isha at 11 PM, you’ve literally used up all your energy on your thumb.
+
+  </p>
+   <p class="sh">3. Fatigue and Escapism </p>
+<p>  When the day is heavy, we seek Raha (rest). But instead of the true rest found in Dhikr or Sajdah, we take the easy exit of the scroll. It’s an anesthetic for the soul that doesn't actually heal the fatigue; it just numbs you to the reality that your heart is crying out for its Creator.
+
+  </p>
+   <p class="sh">4. The Proxy Life </p>
+<p> : We scroll because it’s easier to watch someone else exercise, cook, or travel than to do it ourselves. We are "Living by Proxy", consuming the feeling of achievement without the effort of it.
+
+  </p>
+   <p class="sh">5. Fear of Silence </p>
+<p>  We have lost the ability to be bored. The moment we are left alone with our thoughts, waiting in line, sitting in a car, lying in bed, we feel anxious. The scroll acts as digital earplugs to drown out the silence of our own minds.
+
+  </p>
+   <p class="sh">6. Illusion of Productivity  </p>
+<p> We save Islamic reels and "life hacks" as if we are building a library of wisdom. But true Ilm (knowledge) is that which is acted upon. This trap tricks you into feeling like a seeker of knowledge while you are actually just a consumer of info-tainment, gathering random facts but never moving an inch in practice.
+
+  </p>
+  
+  
+  
+  `,
+
+          benefits: `
+
+          <div class="benefit-row"><div class="benefit-info"><strong>  Tech Platforms  </strong>
+            <span>
+They do not care what you watch, as long as you keep watching. Their entire valuation is based on Time Spent on App. They benefit from the infinite scroll because it maximizes ad delivery.
+    </span></div></div>
+    
+    
+    <div class="benefit-row"><div class="benefit-info"><strong> Your Nafs (Lower Self) </strong>
+  <span> It loves getting a cheap high without doing any work. The scroll acts like a drug, keeping your soul distracted and asleep so you don’t have to face real responsibilities.   </span></div></div>
+  
+  <div class="benefit-row"><div class="benefit-info"><strong> Shaitan </strong>
+    <span>He doesn't always need to trick you into a big sin. If he can just keep you "busy doing nothing" until your life is over, he wins. He uses the scroll as a detour to keep you away from Allah.
+      <p>The only one losing in this transaction is you. You are trading the irreplaceable hours of your youth, your health, and your life for a temporary numbness that leaves you emptier than before.</p>
+      </span></div></div>
+      
+      
+      `,
+
+          roadmap: `
+      <p>You cannot outsmart a multi-billion-dollar algorithm with mere willpower. You must rebuild the friction that the tech companies deliberately removed.</p>
+      <p class="sh">STEP 1 - Reclaim the Value of Time</p>
+      <p> 
+       You must internally recognize that time is a trust (Amanah) from Allah. You will be questioned about it. Shift your mindset: you are not "killing time," you are killing your potential.
+
+      </p>
+      <p class="sh">STEP 2 - Action Time  </p>
+      <p> 
+       Now it’s time to get out of this tra
+      </p>
+      <p class="sh">Reintroduce Friction </p>
+      <p> 
+      : Go into your phone's accessibility settings and turn your screen black and white. The sudden loss of vibrant colors makes the content significantly less stimulating and breaks the hypnotic trance. 
+      </p>
+      <p class="sh">The 10-Second Rule </p>
+      <p> 
+       Move your most-used scrolling apps to a hidden folder. When you feel the urge to open them, force yourself to count to 10 first. Often, that brief pause is enough to break the impulsive reflex.
+
+      </p>
+      <p class="sh">Disable Autoplay</p>
+      <p> Turn off autoplay on YouTube and social media platforms. Force yourself to make a conscious decision to click the next video.
+      
+      </p>
+      <p class="sh">No-Phone Zones </p>
+      <p>  Establish spaces in your life where the phone cannot enter. The bathroom and the masjid are non-negotiable. A family gathering, the dining table etc.
+
+      
+      </p>
+      <p class="sh">Replace, Don't Just Remove </p>
+      <p>  You scroll because you are bored. If you stop scrolling, the boredom will hit hard. Have a physical book, a Tasbih, or a specific offline hobby ready to catch you when the urge to scroll hits.
+      
+      </p>
+      <p class="sh">The Light of Dhikr </p>
+      <p> Tie your phone usage to your Adhkar. You cannot unlock your phone until you have finished your morning/evening supplications. Let the light of the Dhikr be the shield that protects your heart before you enter the digital forest.
+      
+      </p>
+      <p class="sh">Journal Your Swipe Ups </p>
+      <p> 
+      Every time you finish a scrolling session, write down one thing you learned that will help you in the Grave. If the paper is empty at the end of the day, the realization of that blank paper will be your motivation to quit.
+      </p>
+      
+      
+      
+      
+      
+      `,
+          islamic: `
+      
+      <p class="sh"> The Danger of Vain Purposelessness </p>
+      <p> 
+      <p style="font-style: italic; font-size: "0.9em">"Successful indeed are the believers: those who humble themselves in prayer; those who avoid idle talk.” (Quran 23:1-3)</p>
+      </p>
+      Idle talk refers to anything vain, useless, or that brings no benefit to the Dunya (worldly life) or the Akhirah (hereafter).
+      
+      <p class="sh"> The Ultimate Questioning: </p>
+      <p> 
+        <p style="font-style: italic; font-size: 0.9em">"The feet of the son of Adam shall not move from before his Lord on the Day of Judgement, until he is asked about five things: about his life and what he did with it, about his youth and what he wore it out in, about his wealth and how he earned it and spent it upon, and what he did with what he knew." (Jami' at-Tirmidhi ; Vol. 4, Book 11, Hadith 2416)</p>
+        We will not just be asked about our major sins; we will be asked how we spent the hours of our youth. The infinite scroll silently drains the very thing we will be held accountable for.
+        
+        </p>
+        <p class="sh"> The Lost Blessings:  </p>
+        <p> 
+          <p style="font-style: italic; font-size: 0.9em">"There are two blessings which many people lose: (They are) health and free time for doing good." (Sahih al-Bukhari; Vol. 8, Book 81, Hadith 6414)</p>
+      Free time is not something to be wasted or killed. It is a rare blessing that, once lost to the digital void, can never be brought back.
+      </p>
+      
+      
+      
+      `,
+          realtalk: `<div class="rt-block"><p>I realized I was waking up and before I even made duaa, I was reading about wars and disasters. My day started with the worst of the world before I'd even spoken to Allah. That hit me harder than any reminder someone could have given me.</p><p class="anon">— Anonymous, 21</p></div>
+<div class="rt-block"><p>My therapist asked me: has your watching helped any of the people you're watching? No. Has it helped you? No. Has it stopped you from living your own life? Yes. That question changed something.</p><p class="anon">— Anonymous, 24</p></div>`
+        }
+      },
+      {
+        name: 'Comparison Culture',
+        tagline: "Everyone's best moments stacked against your ordinary Tuesday.",
+        islamicTopic: "comparison and envy (hasad) in Islam — how Islam addresses jealousy, the virtue of gratitude (shukr), contentment (qana'ah), and the danger of measuring your life against others",
+        sections: {
+          what: `<p><em>What Is This Trap?</em><br>The Comparison Trap is a Digital Hall of Mirrors. It is a curated reality where you view everyone else’s best moments through the lens of your average moments. While the Doomscroll Trap steals your time, this one steals your contentment. It is a state of Perpetual Inadequacy, where you are constantly measuring your looks, your wealth, and your lifestyle against filtered, staged, and edited versions of others. It’s designed to make you feel that you are always one product, one surgery, or one vacation away from being "enough."</p>
+<p><em>How It Works:</em><br>Imagine walking into a house where only one corner of the room is clean and decorated, while the rest of the house is a mess, but the owner only allows you to see that one corner. On social media, you are seeing that one corner of millions of people. Your brain, however, processes this as if their entire life is that perfect.</p>
+<p>Spiritually, this triggers Hasad (Envy). The trap makes you focus so hard on the blessings Allah gave to others that you become blind to the blessings He gave to you. Shaitan uses this to make you ungrateful. Instead of saying Alhamdulillah, you find yourself asking, "Why not me?" This silent questioning of Allah's decree erodes your peace and turns your heart into a desert where nothing grows but jealousy.</p>`,
+          how: `
+
+<p class="sh">The Command to Look Lower: 
+</p>
+<p style="font-style: italic; font-size: 0.9em">"Look at those who are lower than you (in worldly wealth) and do not look at those who are higher than you, for it is more suitable that you do not disregard the blessings of Allah." (Sahih Muslim) </p>
+<p> This is the ultimate key for a happy life. Social media forces us to look up at the top 1%; Islam commands us to look at those with less to maintain gratitude. </p>
+<p class="sh">The Command to Look Lower: 
+</p>
+<p style="font-style: italic; font-size: 0.9em">"Look at those who are beneath you and do not look at those who are above you, for it is more suitable that you should not consider as less the blessing of Allah." (Sunan Ibn Majah 4142)</p>
+<p> Comparison isn't just about feeling insecure, it’s a spiritual fire that burns the rewards of your Salah and Fasting. </p>
+  <p class="sh">The Test of Provision
+</p>
+<p style="font-style: italic; font-size: 0.9em">"And do not extend your eyes toward that by which We have given enjoyment to [certain] categories of them, [its being but] the splendor of worldly life by which We test them. And the provision of your Lord is better and more enduring." (Quran 20:131) 
+</p>
+<p> Allah explicitly tells us not to even "extend our eyes" (scroll) toward the luxuries of others, as those luxuries are a test, not necessarily a blessing. </p>
+
+`,
+
+          signs: `<ul class="pt-list w">
+<li>The Mood Dip:  Feeling a sudden drop in your mood or self-esteem immediately after closing an app.</li>
+<li>The Need to Buy Trendy Products:   Feeling a sudden, urgent need to buy something new just because you saw an influencer or a friend post about it.</li>
+<li>Instagram First Real  Later:   Being unable to enjoy a real-life moment (a meal, a sunset, a gathering) unless you have captured the perfect Instagrammable photo of it to post on your story.</li>
+<li>Feeling Behind:  Feeling "behind in life" because you see people your age getting married, buying houses, traveling, building projects, and pioneering startups regardless of your own unique path.</li>
+<li>The Hidden Resentment:   Feeling a sting of bitterness when a friend posts good news, rather than feeling genuine happiness and TabarakAllah for them.</li>
+<li>Insecurities:   Never feeling pretty enough no matter what skin care products you buy, never feeling slim, no matter how many calories you cut off. Because you’re constantly comparing yourself with a face full of filters and a body someone obtained through either editing, steroids, or months and years of hard work.</li>
+</ul>`,
+          causes: `<p><em>The Absence of "Qana’ah" (Contentment):</em> We have been conditioned to believe that "more" is "better." Without the anchor of contentment, the heart becomes a bottomless pit that no amount of scrolling can fill.</p>
+<p><em>The Staged Reality Gap:</em> We forget that Content Creation is a job. People are paid to look happy and perfect. We compare our unfiltered live footage to their feature film.</p>
+<p><em>Being Unproductive:</em> We waste our time looking at other people’s progress instead of being productive, which ends up making us guilty and ashamed of what we’re doing with our time.</p>
+<p><em>Forgotten Qadr (Decree):</em> We look at others' lives and forget that Allah distributes Rizq (provision) with perfect wisdom. We act as if Allah made a mistake by giving them something you wanted when in reality, if Allah hasn’t provided you with something, it’s surely for your own betterment.</p>
+<p><em>The "Perfect Muslim" Illusion:</em> Even religious comparison is a trap. Seeing perfectly dressed or perfectly practicing people can make you feel so inferior that you stop trying altogether. You forget that Allah loves your small, messy, sincere efforts more than a filtered image of perfection.</p>`,
+          benefits: `<div class="benefit-row"><div class="benefit-info"><strong>The Consumer Machine</strong><span>Companies benefit when you feel ugly, poor, or boring. A content person is a bad customer. An insecure person will buy anything to feel better.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Your Nafs</strong><span>It feeds on the drama of keeping up with the Joneses. It enjoys the toxic cycle of feeling superior to some and inferior to others.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Shaitan</strong><span>His goal is to make you ungrateful. If he can make you focus on what you don't have, he can stop you from using what you do have for the sake of Allah.</span></div></div>`,
+          roadmap: `<p><em>The "Barakah" Filter:</em> Every time you see something beautiful or successful, force yourself to say "Mashallah Allahuma Barik" immediately. This kills the poison of the "Evil Eye" and protects your own heart from envy.</p>
+<p><em>Unfollow for Peace:</em> If an account makes you feel inferior, unfollow it. You are not staying inspired; you are poisoning your well. Your feed should reflect the life you want to lead, not the life you are jealous of.</p>
+<p><em>The Reality Check:</em> Remind yourself: "This is a 2D image of a 3D person with 4D problems." Everyone is fighting a battle you know nothing about.</p>
+<p><em>Practice JOMO (Joy Of Missing Out):</em> Intentionally stay away from trends. Realize that being "out of the loop" is actually a form of freedom. Stop falling for their propagandas. #OutOfTheBox</p>
+<p><em>The Gratitude Journal:</em> Whenever you come across something that makes you feel the slightest bit of envy, jealousy, name three things that Allah has given you.</p>
+<p><em>Accepted Dua Records:</em> Most of us forget the tears we shed for what we have now. When you feel sad seeing what others have, look around your own life. Recall the prayers that lead you here. Don't let someone else's new blessing make you ungrateful for your own answered ones. Make a list of your accepted prayers and keep updating it.</p>
+  `, islamic: `<p><em>The Command to Look Lower:</em><br>"Look at those who are lower than you (in worldly wealth) and do not look at those who are higher than you, for it is more suitable that you do not disregard the blessings of Allah." (Sahih Muslim)<br>This is the ultimate key for a happy life. Social media forces us to look up at the top 1%; Islam commands us to look at those with less to maintain gratitude.</p>
+<p><em>The Poison of Envy:</em><br>"Look at those who are beneath you and do not look at those who are above you, for it is more suitable that you should not consider as less the blessing of Allah." (Sunan Ibn Majah 4142)<br>Comparison isn't just about feeling insecure, it’s a spiritual fire that burns the rewards of your Salah and Fasting.</p>
+<p><em>The Test of Provision:</em><br>"And do not extend your eyes toward that by which We have given enjoyment to [certain] categories of them, [its being but] the splendor of worldly life by which We test them. And the provision of your Lord is better and more enduring." (Quran 20:131)<br>Allah explicitly tells us not to even "extend our eyes" (scroll) toward the luxuries of others, as those luxuries are a test, not necessarily a blessing.</p>`, realtalk: `<div class="rt-block"><p>I used to feel genuinely ugly every single day. Not because anything changed about me. Because I spent hours looking at faces that had been professionally lit, filtered, and edited. The day I realized that is the day I started unfollowing. I had built my self-image on a lie I was choosing to consume.</p><p class="anon">— Anonymous, 16</p></div>
+<div class="rt-block"><p>Someone I knew started posting about their business growing. Every post made me feel like a failure. One day I calculated how much time I'd spent feeling bad about their success versus working on my own. The ratio was shameful. I unfollowed them and got back to work.</p><p class="anon">— Anonymous, 22</p></div>`
+        }
+      },
+      {
+        name: 'Validation Seeking',
+        tagline: 'When your self-worth starts living inside a number.',
+        islamicTopic: "seeking validation and praise from people (riyaa — showing off) in Islam — the danger of performing deeds for others, the concept of ikhlas (sincerity), and building identity on Allah's approval rather than human attention",
+        sections: {
+          what: `<p>The Validation Trap is a Digital Stage where your life is no longer a private journey, but a public performance. While other traps steal your time or your peace, this one steals your sincerity — your Ikhlas. It creates a state of External Dependency, where your self-worth is determined by likes and views.</p>
+<p>You stop living for the experience and start producing it for an invisible audience. It turns your most sacred moments — worship, family, charity — into commodities traded for engagement.</p>
+<div class="callout">We have become conditioned to think about the caption before we even finish the experience. The brain is already filming it for the crowd.</div>`,
+          how: `<p class="sh">Corrupted Intention (Niyyah)</p>
+<p>Shaitan doesn't need to stop you from going to the Masjid or doing a good deed. He just needs to spoil your Niyyah. By making you post it, he turns a deed for Allah into a deed for the people — effectively nullifying the reward. He turns a Believer into a Performer.</p>
+<p class="sh">Operant Conditioning</p>
+<p>Likes, follows, and comments are intermittent rewards. Your brain is conditioned by them exactly the way a lab animal is conditioned — post, wait, reward, repeat. The unpredictability of when the reward comes makes the behavior even harder to break.</p>
+<p class="sh">Identity Fragmentation</p>
+<p>Your online self and your real self begin to diverge. You become the manager of an image. Real-life decisions get filtered through "how would this look" before "is this right." Culture and social status become your actual idols while Allah's commands take second place.</p>
+<div class="callout d">When your self-worth lives in other people's opinions, you've given up the one thing no one should ever be able to take from you.</div>`,
+          signs: `<ul class="pt-list w">
+<li>Feeling that an event didn't happen or wasn't meaningful unless it was shared on your story.</li>
+<li>Feeling genuine sadness or a dip in your heart if a post doesn't get the engagement you expected.</li>
+<li>Participating in brainrot or undignified trends just to stay relevant in the digital conversation.</li>
+<li>Removing a post not because it was bad, but because it didn't get enough likes in the first ten minutes.</li>
+<li>You make decisions — what to wear, where to go, what to say — based on how they'll look online.</li>
+<li>Obeying Allah in rituals but obeying Culture in things that matter to people — money, weddings, social optics.</li>
+<li>Feeling an urge to document experiences rather than simply have them.</li>
+</ul>`,
+          causes: `<p class="sh">Spiritual Amnesia of the Secret</p>
+<p>We have forgotten the beauty of the Sirr — the Secret. The most powerful relationship with Allah is the one no one knows about. When we expose everything, we lose the Barakah of privacy.</p>
+<p class="sh">The Hunger for a Khalil</p>
+<p>Humans desperately want a best friend, a protector. We seek this in followers and fans, forgetting that the only true Khalil is Allah. We seek the approval of people who are just as insecure, lost, and temporary as we are — instead of the One who is Eternal.</p>
+<p class="sh">The Illusion of Refuge</p>
+<p>We think our family or social circle is our safety. But the Quran describes the criminal on Judgment Day as someone who would trade their own mother, spouse, and children just to save themselves. We sin to please them now, but we will offer them as ransom later.</p>`,
+          benefits: `<div class="benefit-row"><div class="benefit-info"><strong>The Attention Architects</strong><span>Every private detail you share is data they use to keep you — and everyone watching you — hooked. Your performance is their product.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Shaitan</strong><span>His ultimate victory is turning a Believer into a Performer. If he can make you live for the Like, he has successfully replaced your worship of Allah with the worship of the Ego.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Advertisers</strong><span>People seeking external validation are primed for products that promise to make them more likeable, more attractive, more impressive. Your insecurity is their business model.</span></div></div>`,
+          roadmap: `<p class="sh">The Secret Deed Habit</p>
+<p>Perform one act of kindness or worship every single day that you tell no one about. No photo, no mention. Rebuild the secret bridge between you and your Lord. Real identity is what you are when no one's watching.</p>
+<p class="sh">The 24-Hour Cool-Down</p>
+<p>Wait to post your highlights until the next day. Usually after 24 hours, the need for validation fades — and you'll realize the memory is better kept in your heart than on a server.</p>
+<p class="sh">The Niyyah Audit</p>
+<p>Before you hit post, ask: "Would I still do this if no one ever saw it?" If the answer is no — delete the draft. That question alone will save you from more than you realize.</p>
+<p class="sh">The Reality Check</p>
+<p>The person you are sinning to please today — by showing off, by following a trend — is the same person you will try to trade away on the Day of Judgment. Let that sink in every time you feel the urge.</p>
+<p class="sh">Reclaim Privacy</p>
+<p>Intentionally go places and do things where you take zero pictures. Force yourself to exist in the moment without an audience. Next time you feel the urge to post just for likes, stop and recite: <em>Hasbunallahu wa ni'mal wakil.</em></p>
+<div class="callout g">True confidence doesn't need an audience. Build the kind of self-worth that exists in the dark — between you and Allah — where no one's watching and no one's counting.</div>`,
+          islamic: `<p class="sh">Seeking Allah's Validation</p>
+<p>"And of mankind is he who would sell himself, seeking the Pleasure of Allah. And Allah is full of Kindness to (His) slaves." (Quran 2:207)</p>
+<p>"Say, 'Is it other than Allah that I should seek as a lord, while He is the Lord of all things?'" (Quran 6:164)</p>
+<p class="sh">The Secret and Sincerity</p>
+<p>The most powerful relationship with Allah is the one no one knows about. Shaitan doesn't need to stop you from doing good — he just needs to make you post it. A deed done for the people is no longer a deed done for Allah.</p>
+<div class="callout">Next time you feel the urge to post just for likes, stop and recite: <em>Hasbunallahu wa ni'mal wakil</em> — Allah is sufficient for us, and He is the best Disposer of affairs.</div>`         ,
+          realtalk: `<div class="rt-block"><p>I posted something I was genuinely proud of. It got 12 likes. I spent the rest of the day feeling humiliated. Then I stopped and asked myself — did the thing I made change? Was it less good because 12 people saw it? No. My worth had become a number and I hadn't noticed when that happened.</p><p class="anon">— Anonymous, 20</p></div>
+<div class="rt-block"><p>I deleted my account for Ramadan. The first few days I kept having the urge to post — the food, the reflection, the feeling. Then I realized: I wanted to share my ibadah with strangers more than I wanted to actually do it quietly for Allah. That realization stayed with me.</p><p class="anon">— Anonymous, 19</p></div>`
+        }
+      },
+      {
+        name: 'Manufactured Outrage',
+        tagline: 'They made you angry, they made you laugh, they made you share. All on purpose. All profitable.',
+        islamicTopic: "controlling anger (ghadab), avoiding useless disputes, and not being led by emotions in Islam — the Prophet's (PBUH) teachings on anger management, the concept of hikmah (wisdom) in speech, tafakkur (deep reflection), and when silence is stronger than a response",
+        sections: {
+          what: `<p>This is when you get sucked into online fights or ragebait content designed to make you angry. It's not about finding the truth — it's about keeping you in a state of constant irritation. It turns your social media into a battlefield where you're fighting people you don't know over things that usually don't matter.</p>
+<p>Platforms show you things that make you mad because anger is the strongest hook to keep you typing. Someone posts something intentionally wrong or offensive — they don't want a debate, they want a reaction. When you comment to correct them, you're actually boosting their post so more people see it.</p>
+<div class="callout">The scariest part isn't the anger. It's when serious crimes and real injustices get wrapped in memes and dark humor — and you laugh instead of feeling the weight of it. That's the conditioning working exactly as intended.</div>
+<p>This is the Bread and Circus distraction. Keep the public entertained and they won't ask for accountability. A laughing population is easier to control than a focused one.</p>`,
+          how: `<p class="sh">The Reaction Bait</p>
+<p>Someone posts something intentionally wrong or offensive. They don't want a debate — they want a reaction. Every comment, every correction, every angry reply boosts the post. You think you're fighting it. You're feeding it.</p>
+<p class="sh">Manipulative Memes</p>
+<p>Memes take a horrific reality and wrap it in a joke. This is psychological conditioning. If you can be made to laugh at evil, you will eventually stop resisting it. It turns a potential activist into a passive spectator. By the time your brain processes the emotion, the idea inside the meme has already landed.</p>
+<p class="sh">The Mental Drain</p>
+<p>Arguing makes your heart harsh and your mind noisy. It replaces peace and remembrance with stress and ego. You think you're defending your values — but you're usually just burning your energy on a wall that won't move.</p>
+<p class="sh">Outrage Without Depth</p>
+<p>Ragebait presents just enough context to make you emotional and not enough for you to think clearly. You share it, argue about it, talk about it — all without ever understanding the full picture. The incompleteness is intentional. Full context kills engagement.</p>
+<div class="callout d">You think you're reacting to the world. You're reacting to a curated simulation of the world, edited for maximum emotional impact.</div>`,
+          signs: `<ul class="pt-list w">
+<li>Your heart races, your hands shake, and you feel heat in your chest while typing a reply.</li>
+<li>You keep refreshing the app to see if they replied so you can hit back with another "win."</li>
+<li>You find yourself laughing at a meme about a tragedy or major crime instead of feeling the weight of the injustice.</li>
+<li>You feel the need to defend offensive content as "just dark humor" when someone points out it's a serious matter.</li>
+<li>You're snappy with your family or friends because you're still annoyed about a comment from a stranger.</li>
+<li>Your opinions on certain topics feel strongly held but you struggle to explain where they came from.</li>
+<li>You feel out of the loop or irrelevant when you haven't seen what everyone's talking about.</li>
+</ul>`,
+          causes: `<p class="sh">Thinking You Can Change Them</p>
+<p>We think winning an argument will change their mind. On the internet, it almost never does. They posted to provoke — not to learn. Every reply you send is the reward they were looking for.</p>
+<p class="sh">The Comedy Shield</p>
+<p>It's easier to make a meme about a dark topic than to deal with the actual reality of it. We use humor to distance ourselves from uncomfortable truths. The joke becomes a wall between us and our conscience.</p>
+<p class="sh">Ego (Kibr)</p>
+<p>Sometimes we argue because we want to feel smarter or more right than the other person. It's not about the truth anymore — it's about winning. And no one wins an internet argument.</p>
+<p class="sh">Loss of Ghirah (Moral Honor)</p>
+<p>Laughing at evil slowly numbs our spiritual sensitivity. Our hearts become hard to things that should move us to action or prayer. What once felt wrong starts to feel normal — and then funny.</p>`,
+          benefits: `<div class="benefit-row"><div class="benefit-info"><strong>The Powerful</strong><span>They benefit when you laugh at their crimes. If you're busy making memes about a scandal, you aren't asking for accountability. A laughing, distracted population is far easier to control than a focused one.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>The Apps</strong><span>They love drama. Rage keeps you on the app longer than peace does. Every argument, every heated comment section, every "ratio" is just more time on platform — which is all they care about.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>The Creators</strong><span>They get more views and money when people fight in their comments. Your anger is their paycheck. The more you engage — even to disagree — the more the algorithm rewards them.</span></div></div>
+<div class="benefit-row"><div class="benefit-info"><strong>Shaitan</strong><span>He loves to see believers divided, angry at each other, and desensitized to evil. Ragebait does all three at once — and you handed him the weapon by picking up your phone.</span></div></div>`,
+          roadmap: `<p class="sh">The Two-Reply Rule</p>
+<p>Give your piece once or twice. If they don't get it, move on. Don't go back and forth. You are not obligated to win every argument — you are obligated to protect your peace.</p>
+<p class="sh">Break the Circus</p>
+<p>When a serious topic trends, look for facts and reports instead of memes. Refuse to share jokes that minimize real evil. If something is truly wrong — don't meme it. Make Dua, donate to a cause, or educate someone in person. Turn digital anger into physical, useful action.</p>
+<p class="sh">The 10-Minute Break</p>
+<p>If a post makes you mad, put your phone down for 10 minutes. Most of the time, the urge to argue will disappear. What felt urgent will feel irrelevant.</p>
+<p class="sh">Don't Feed the Algorithm</p>
+<p>If you see something offensive, do not reply. Do not quote it. Every interaction tells the app to show it to more people. Just hit "Not interested" and scroll. Silence is not weakness — it's discipline.</p>
+<p class="sh">Mute, Block, Move On</p>
+<p>Use these buttons aggressively. You don't owe anyone your peace of mind or your headspace. Mute keywords to hide toxic topics from your feed entirely. Choose what enters your mind.</p>
+<div class="callout g">Not every wrong take needs your correction. Silence is often a sign of strength, not weakness. Your energy is finite — spend it where it actually moves something.</div>`,
+          realtalk: `<div class="rt-block"><p>I shared something during a big Twitter moment — everyone was piling on, the meme was everywhere, it felt obvious. Three days later I found out the whole context had been completely stripped out and what I'd shared was misleading. I'd helped spread something false because it felt funny and everyone was doing it. That shook me.</p><p class="anon">— Anonymous, 21</p></div>
+<div class="rt-block"><p>I started noticing my opinions on certain groups had quietly shifted over a year of consuming content. I hadn't read any articles. I hadn't had any real conversations. Just memes. That realization genuinely scared me — my worldview was being shaped by people I'd never meet, for reasons I'd never know, and I hadn't noticed.</p><p class="anon">— Anonymous, 19</p></div>`,
+          islamic: `<p class="sh">Giving Up the Argument</p>
+<p>The Prophet ﷺ guaranteed a house in Paradise for the one who gives up an argument — even if they are right. Think about that. The reward isn't for losing. It's for choosing peace over ego.</p>
+<p class="sh">Quality of Speech</p>
+<p>Islam teaches us that if we have nothing good to say, we should stay silent. Every word typed in anger is a word you will be accountable for. The keyboard doesn't make it less real.</p>
+<p class="sh">Dealing with Ignorance</p>
+<p>The Quran describes the true servants of Allah as those who, when addressed by the ignorant, simply say "Peace" — and walk away. Not because they have nothing to say. Because they know some walls aren't worth the energy.</p>
+<div class="callout">The next time a post makes your blood boil, remember: Shaitan's goal isn't just to make you sin — it's to make you waste your energy on things that change nothing, while the things that matter go unattended.</div>`
+        }
+      }
+    ];
+
+    const SUBS = [
+      { key: 'what', label: 'What Is This Trap?', hint: 'Plain language, no jargon.' },
+      { key: 'how', label: 'How It Works', hint: 'The psychology behind it.' },
+      { key: 'signs', label: 'Warning Signs', hint: "How to know you're already in it." },
+      { key: 'causes', label: 'Root Causes', hint: 'Why it happens.' },
+      { key: 'benefits', label: 'Who Benefits & Why', hint: 'Follow the money.' },
+      { key: 'roadmap', label: 'The Roadmap Out', hint: 'Step-by-step, concrete, actionable.' },
+      { key: 'islamic', label: 'Islamic Perspective', hint: 'Quran, hadith, scholarly insight.' },
+      // { key: 'realtalk', label: 'Real Talk', hint: 'Raw, firsthand, unpolished.' },
+    ];
+
+    // BUILD TRAPS
+    const trapList = document.getElementById('trapList');
+    TRAPS.forEach((trap, ti) => {
+      const div = document.createElement('div');
+      div.className = 'trap-item';
+      div.dataset.i = ti;
+      div.innerHTML = `
+    <button class="trap-trigger" onclick="toggleTrap(this)">
+      <div class="trap-trigger-left">
+        <div>
+          <span class="trap-name">${trap.name}</span>
+          <span class="trap-tagline">${trap.tagline}</span>
+        </div>
+      </div>
+      <div class="trap-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="trap-body"><div class="sub-list" data-built="0"></div></div>`;
+      trapList.appendChild(div);
+    });
+
+    function buildSubs(ti) {
+      const trapEl = trapList.children[ti];
+      const subList = trapEl.querySelector('.sub-list');
+      if (subList.dataset.built === '1') return;
+      subList.dataset.built = '1';
+      const trap = TRAPS[ti];
+
+      SUBS.forEach((s, si) => {
+        const el = document.createElement('div');
+        el.className = 'sub-item';
+        el.dataset.ti = ti;
+        el.dataset.sk = s.key;
+        const content = trap.sections[s.key] || '';
+        el.innerHTML = `
+      <button class="sub-trigger" onclick="toggleSub(this)">
+        <div class="sub-trigger-left">
+          <span class="sub-num">0${si + 1}</span>
+          <div><span class="sub-label">${s.label}</span><span class="sub-hint">${s.hint}</span></div>
+        </div>
+        <div class="sub-arrow"><svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+      </button>
+      <div class="sub-body"><div class="sub-content"><div class="cb">${content}</div></div></div>`;
+        subList.appendChild(el);
+      });
+    }
+
+    function toggleTrap(btn) {
+      const item = btn.closest('.trap-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.trap-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) {
+        item.classList.add('open');
+        buildSubs(parseInt(item.dataset.i));
+      }
+    }
+
+    function toggleSub(btn) {
+      const item = btn.closest('.sub-item');
+      const isOpen = item.classList.contains('open');
+      item.closest('.trap-item').querySelectorAll('.sub-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+
+
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.i) * 90); });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.trap-item').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>

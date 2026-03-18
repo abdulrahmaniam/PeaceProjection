@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Women & Respect - Peace Projection</title>
+
+  <link rel="shortcut icon" href="../Assets/FavIcon.png.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Karla:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111;
+      --surface2: #181818;
+      --surface3: #1e1e1e;
+      --border: #252525;
+      --border2: #2e2e2e;
+      --text: #e8e4dc;
+      --muted: #666;
+      --muted2: #888;
+      --accent: #c8a96e;
+      --accent2: #7a9e7e;
+      --danger: #c0544a;
+      --warn: #b8893a;
+      --tag-bg: #1c1c1c;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f0e8;
+      --surface: #ede8df;
+      --surface2: #e4ddd2;
+      --surface3: #ddd8ce;
+      --border: #cdc4b4;
+      --border2: #c0b8a8;
+      --text: #1a1714;
+      --muted: #8a7f72;
+      --muted2: #6a5f52;
+      --accent: #8a6a2a;
+      --accent2: #3d6b42;
+      --danger: #8b2e28;
+      --warn: #7a5a1a;
+      --tag-bg: #d8d2c8;
+    }
+/* 
+    .discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.8rem 1.8rem;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 1s, color 0.5s, border-radius 3s;
+    } */
+/* 
+    .discord-btn:hover {
+      background: var(--accent);
+      color: #075120;
+      border-radius: 10px;
+
+    } */
+
+    .discord-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #5865F2;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-family: 'Karla', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .discord-btn:hover {
+      opacity: .85;
+    }
+
+    .discord-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      transition: background .3s, color .3s;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 200;
+      backdrop-filter: blur(10px);
+    }
+
+    .home-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted2);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      background: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+
+    .home-btn:hover {
+      color: var(--accent);
+      background: var(--surface2);
+    }
+
+    .home-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .topbar-center {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      font-family: 'Karla', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .hero {
+      margin-top: 54px;
+      padding: 70px 24px 50px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .hero-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 6.5vw, 66px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted2);
+      max-width: 560px;
+      margin: 0 auto 30px;
+      line-height: 1.9;
+    }
+
+    .hero-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--accent2);
+      margin: 0 auto;
+      opacity: .6;
+    }
+
+    .main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sec-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color .25s, opacity .4s, transform .4s;
+    }
+
+    .sec-item:hover {
+      border-color: var(--border2);
+    }
+
+    .sec-item.open {
+      border-color: var(--accent);
+    }
+
+    .sec-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      color: var(--text);
+      transition: background .2s;
+    }
+
+    .sec-trigger:hover {
+      background: var(--surface2);
+    }
+
+    .sec-item.open .sec-trigger {
+      background: var(--surface2);
+    }
+
+    .sec-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sec-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: .12em;
+      min-width: 26px;
+    }
+
+    .sec-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .sec-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .sec-arrow {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      background: var(--tag-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .3s, background .2s;
+      color: var(--muted);
+    }
+
+    .sec-item.open .sec-arrow {
+      transform: rotate(180deg);
+      background: var(--accent);
+      color: #000;
+    }
+
+    .sec-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .sec-item.open .sec-body {
+      max-height: 6000px;
+    }
+
+    .sec-content {
+      padding: 6px 26px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cb {
+      margin-top: 20px;
+    }
+
+    .cb p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .cb p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .pt-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .pt-list li::before {
+      content: '-';
+      color: var(--accent);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      min-width: 14px;
+      margin-top: 3px;
+    }
+
+    .pt-list.w li::before {
+      color: var(--warn);
+    }
+
+    .pt-list.d li::before {
+      color: var(--danger);
+    }
+
+    .pt-list.g li::before {
+      color: var(--accent2);
+    }
+
+    .callout {
+      background: var(--surface3);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 18px 0;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .callout.g {
+      border-color: var(--accent2);
+    }
+
+    .callout.d {
+      border-color: var(--danger);
+    }
+
+    .callout.w {
+      border-color: var(--warn);
+    }
+
+    .sh {
+      font-family: 'Playfair Display', serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 9px;
+    }
+
+    .role-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin: 12px 0;
+    }
+
+    .role-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    .role-card p {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 0;
+    }
+
+    .ayah-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 18px 20px;
+      margin: 12px 0;
+    }
+
+    .ayah-ar {
+      font-size: 21px;
+      text-align: right;
+      direction: rtl;
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 2;
+      margin-bottom: 10px;
+    }
+
+    .ayah-tr {
+      font-size: 13.5px;
+      color: var(--muted2);
+      font-style: italic;
+      line-height: 1.75;
+      margin-bottom: 6px;
+    }
+
+    .ayah-ref {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: .1em;
+    }
+
+    .hadith-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 16px 20px;
+      margin: 12px 0;
+    }
+
+    .hadith-text {
+      font-size: 14.5px;
+      color: var(--text);
+      font-style: italic;
+      line-height: 1.85;
+      margin-bottom: 8px;
+    }
+
+    .hadith-src {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    .rt-block {
+      background: var(--surface3);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 20px 20px;
+      margin: 12px 0;
+      position: relative;
+    }
+
+    .rt-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 54px;
+      color: var(--accent);
+      opacity: .18;
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      line-height: 1;
+    }
+
+    .rt-block p {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.9;
+      padding-left: 8px;
+    }
+
+    .rt-block .anon {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-left: 8px;
+    }
+
+    .benefit-row {
+      background: var(--surface3);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+    }
+
+    .benefit-row strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 3px;
+    }
+
+    .benefit-row span {
+      font-size: 13px;
+      color: var(--muted2);
+      line-height: 1.65;
+    }
+
+    .from-us-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-top: 4px;
+    }
+
+    .from-us-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .from-us-block p {
+      font-size: 15.5px;
+      color: var(--text);
+      line-height: 1.95;
+      margin-bottom: 14px;
+    }
+
+    .from-us-block p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .from-us-sig {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .06em;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-item {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .sec-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      max-width: 820px;
+      margin: 20px auto 60px;
+      padding: 0 24px;
+    }
+
+    .footer-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    .footer-inner p {
+      font-size: 14.5px;
+      color: var(--muted2);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 6px;
+    }
+
+    .footer-inner p strong {
+      color: var(--text);
+    }
+
+    .cl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .05em;
+      margin-top: 12px;
+    }.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+    @media(max-width:600px) {
+      .hero {
+        padding: 50px 16px 36px;
+      }
+
+      .discord-btn span {
+        display: none;
+      }
+
+      .main,
+      .footer {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .topbar {
+        padding: 0 14px;
+      }
+
+      .topbar-center {
+        display: none;
+      }
+
+    
+
+      .sec-trigger {
+        padding: 16px 16px;
+      }
+
+      .sec-content {
+        padding: 4px 16px 22px;
+      }
+
+      .from-us-block {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <button class="home-btn" onclick="window.location.href='index.html'">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3 9.75L12 3l9 6.75V21a.75.75 0 01-.75.75H15.75A.75.75 0 0115 21v-5.25H9V21a.75.75 0 01-.75.75H3.75A.75.75 0 013 21V9.75z" />
+      </svg>
+      Home
+    </button>
+    <span class="topbar-center">PEACE BROJECTION / WOMEN & RESPECT</span>
+    <div class="topbar-right">
+      <a class="discord-btn" href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z" />
+        </svg>
+        <span>Reach out </span>
+      </a>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="hero-tag">PeaceProjection - For Both of You</span>
+    <h1>We Were Never <br><em>Enemies.</em></h1>
+    <p class="hero-sub">At some point the world convinced men and women they're at war with each other. This page is
+      about how that happened, why it's a lie, and what we actually had - and can still have - when we stop fighting.
+    </p>
+    <div class="hero-divider"></div>
+  </section>
+
+  <main class="main">
+    <div class="section-list">
+
+      <!-- 01 WHAT IS THIS -->
+      <div class="sec-item" data-i="0">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">01</span>
+            <div><span class="sec-label">What Is This About?</span><span class="sec-hint">The full picture,
+                plainly.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>This isn't a feminist page. It's not an anti-feminist page. It's not here to pick a side in a debate
+                that was engineered to have no winner. It's here to say one thing plainly.</p>
+
+              <p style="font-size: medium; font-style: italic;">Men and women are not each other's enemies. And
+                somewhere in the last two decades, the internet convinced a generation that they are.</p>
+
+              <p class="sh">The Gender War</p>
+
+              <div class="callout g">Your mother. Your sister. Your daughter. Your wife. Four of the most sacred
+                relationships a person can have. All of them are women. This page is about remembering that - and about
+                the war that made it easy to forget.</div>
+
+              <p>There's a war happening online between men and women. Not a metaphor. An actual, documented,
+                algorithmically fueled conflict that has split a generation down the middle - and it was built
+                deliberately, because angry people are profitable people.</p>
+
+              <p>On one side: the manosphere. Red pill. Incel culture. Alpha/beta frameworks. Content that took real
+                male pain - loneliness, identity, purposelessness - and redirected it into hatred toward women. In 2023,
+                a YouGov survey found that 85% of 13 to 15 year old boys in the UK had heard of Andrew Tate. One in four
+                held a favorable view of him. Children exposed to misogynistic content on social media were five times
+                more likely to view physically hurting another person as acceptable.<a
+                  href="https://www.whyislam.org/addiction-and-islam/" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Why
+                  Islam ↗</a></p>
+
+              <p>On the other side: rage feminism. Content that took real female pain - injustice, harassment, being
+                dismissed - and redirected it into hatred toward men. "We don't need men." "Men are the problem." "All
+                men." Both pipelines run on the same fuel: outrage. Both are monetized the same way. The gender war
+                online isn't about justice or truth - it's about clicks. Division drives engagement, and engagement
+                drives revenue.</p>
+
+              <p class="sh">"We Don't Need Each Other"</p>
+
+              <p>This is the lie both sides eventually arrive at.</p>
+
+              <p>Men don't need women - just productivity, hustle, and self-improvement. Women don't need men - just
+                independence, career, and self-sufficiency. Both sound empowering on the surface. Both are hollow
+                underneath. Because the research doesn't support either position - and neither does lived experience.
+              </p>
+
+              <p>Algorithmic design on social media delivers different content to males and females, reinforcing and
+                amplifying gender stereotypes rather than challenging them. The algorithm feeds men content that makes
+                women look like burdens. It feeds women content that makes men look like threats. Then it sits back and
+                counts the watch time.<a
+                  href="https://islamexplained.info/wp-content/uploads/2025/05/breaking-the-chains-overcoming-porn-addiction-3.pdf"
+                  target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Islam
+                  Explained ↗</a></p>
+
+              <p class="sh">How It Became a War</p>
+
+              <p>It didn't start as a war. It started as legitimate conversations - men talking about what masculinity
+                means in a changing world, women talking about systemic injustice that was real and documented. Both
+                conversations had valid roots.</p>
+
+              <p>Then the platforms got involved. Online spaces promoting male supremacy and rejecting gender equality
+                grew increasingly prevalent through the 2010s, with direct links to rising online and offline
+                violence.<a href="https://www.whyislam.org/addiction-and-islam/" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Why
+                  Islam ↗</a> Meanwhile feminist content radicalized in the opposite direction - matching the
+                aggression, matching the absolutism, matching the "us vs them" framing. Each extreme fed the other. Each
+                justified the other's existence.</p>
+
+              <p>Islam had already mapped this out. The Prophet ﷺ was asked who deserved a man's best companionship most
+                - the answer was his mother. Three times in a row. Only on the fourth did he say his father. <a
+                  href="https://sunnah.com/muslim:2548" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Muslim
+                  2548 ↗</a> And to women, the Quran gave rights and dignity before any modern movement existed:
+                <em>"And women shall have rights similar to the rights against them, according to what is
+                  equitable."</em> - [Quran 2:228]
+              </p>
+
+              <p>And the people caught in the middle - regular men and women just trying to figure out relationships,
+                identity, and how to treat each other - got handed two choices, both wrong, both angry, and told to pick
+                a side. This page isn't one of those choices. It's for everyone who already knows the war is fake and
+                wants to understand how they ended up in it.</p>
+
+              <div class="callout">The goal isn't agreement on politics. The goal is to see each other as human again.
+                That's it. That's the whole thing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 HOW WE GOT HERE -->
+      <div class="sec-item" data-i="1">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">02</span>
+            <div><span class="sec-label">How We Got Here</span><span class="sec-hint">The real history of the war
+                between men and women.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>Nobody woke up one day and decided to hate the opposite sex. This was built - slowly, deliberately - by
+                a set of forces that all had one thing in common: they profited from the conflict.</p>
+
+              <p class="sh">Pornography Destroyed the Baseline</p>
+              <p>Before anything else, this. Pornography consumed by hundreds of millions of young men systematically
+                taught an entire generation to see women as objects for consumption. Not people. Objects. <cite><a
+                    href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11861099/" target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">PMC
+                    Research ↗</a></cite> Research across multiple countries found that the more frequently men consumed
+                pornography, the more likely they were to endorse sexually objectifying attitudes toward women - and
+                that this held true across Germany, Korea, Taiwan, and the United States simultaneously. <cite><a
+                    href="https://journals.sagepub.com/doi/10.1177/10778012231207041" target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Sage
+                    Journals ↗</a></cite> When your first and most formative exposure to the female body is through
+                content designed to dehumanize, you don't start from a neutral place. You start broken - and you don't
+                even know it. This is the foundation of the crisis. Everything else sits on top of it.</p>
+
+              <p>Islam identified this long before any study did. The Prophet ﷺ said: <em>"The eyes commit zina, and
+                  their zina is the look."</em> - <strong>[Bukhari 6243]</strong> A gaze repeated enough times rewires
+                what you see. Science confirmed it. The Quran warned it first.</p>
+
+              <p class="sh">Social Media Turned Grievances Into Identities</p>
+              <p>Every real injustice - and there have been real injustices on both sides - got amplified, clipped,
+                rage-baited, and fed to people who were already primed to be angry. A man behaving badly became "all
+                men." A woman complaining became "all women." The algorithm rewarded the most extreme takes because
+                extreme takes generate the most engagement. <cite><a
+                    href="https://www.unwomen.org/en/articles/explainer/what-is-the-manosphere-and-why-should-we-care"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">UN
+                    Women ↗</a></cite> According to the Movember Foundation, two thirds of young men regularly engage
+                with masculinity influencers online - and 40% of adult men, and half of younger men, say they trust one
+                or more anti-feminist or pro-violence voices. Nuance got buried. War got promoted.</p>
+
+              <p class="sh">The Red Pill Pipeline</p>
+              <p>A whole content ecosystem grew up telling men that women are manipulative, hypergamous, and only
+                interested in status and money. Some of it is based on real observations of real dysfunction. None of it
+                is the complete picture. <cite><a
+                    href="https://www.tandfonline.com/doi/full/10.1080/09589236.2023.2260318" target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Journal
+                    of Gender Studies ↗</a></cite> Research published in the Journal of Gender Studies found that young
+                men entering manosphere spaces were almost always driven by loneliness, rejection, or a search for
+                belonging - and that once inside, that loneliness transformed into anger redirected at women as a
+                category. Women who had nothing to do with the original hurt. The manosphere has since been directly
+                linked to real-world violence - with
+                multiple mass shootings tied to incel ideology and radicalization pathways that started with
+                self-improvement content.</p>
+
+              <p class="sh">The "We Don't Need Each Other" Culture</p>
+              <p>"Women don't need men." "Men going their own way." Both movements, marketed as liberation, are actually
+                isolation. <cite><a
+                    href="https://www.unwomen.org/en/articles/explainer/what-is-the-manosphere-and-why-should-we-care"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">UN
+                    Women ↗</a></cite> Equimundo's State of American Men 2023 report found that two thirds of young men
+                feel "no one really knows me." The war between the sexes has produced two sides of isolated, angry
+                people - and the platforms that lit the fire are doing just fine.</p>
+
+              <p>The Prophet ﷺ warned against exactly this kind of isolation: <em>"A believer to another believer is
+                  like a building - each part strengthens the other."</em> - <strong>[Bukhari 481, Muslim 2585]</strong>
+                Isolation was never the answer. It was always the trap.</p>
+
+              <div class="callout d">The internet didn't create the problems between men and women. But it took every
+                real wound, every legitimate grievance, every moment of dysfunction - and turned them into fuel for a
+                war that benefits nobody who's actually in it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 WHAT WE ACTUALLY HAD -->
+      <div class="sec-item" data-i="2">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">03</span>
+            <div><span class="sec-label">What We Actually Had</span><span class="sec-hint">Before the noise. The real
+                picture of women in your life.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>Before any ideology. Before the internet. Before the debates. Every human being who has ever lived came
+                into the world through a woman. Was held by a woman. Was fed by a woman. Was loved by a woman. This is
+                not politics. This is the actual foundation of human existence.</p>
+
+              <p>Here's what women actually are in your life - four roles, each one irreplaceable:</p>
+
+              <div class="role-card">
+                <div class="role-card-title">The Mother</div>
+                <p>A man came to the Prophet ﷺ and asked: "Who among the people is most deserving of my good treatment?"
+                  He said: "Your mother." The man asked again. "Your mother." Again. "Your mother." Only on the fourth
+                  did he say: "Your father." - <strong>[Bukhari 5514, Muslim 4621]</strong></p>
+                <p>Three out of four answers. The same person. That's not a coincidence. That's a statement about where
+                  a mother stands in a man's entire life.</p>
+                <p>The Prophet ﷺ told a man: "Be at your mother's feet - and there is Paradise." - <strong>[Ibn
+                    Majah]</strong> Not metaphorically. That is the actual teaching. The woman who carried you,
+                  delivered you, stayed awake for you - she is the closest thing to unconditional love a human being
+                  will ever experience on this earth. If the internet convinced you that women are your enemy, start
+                  here. Start with her. Whatever your relationship with her is, she is the reason you are alive to have
+                  any opinion at all.</p>
+              </div>
+
+              <div class="role-card">
+                <div class="role-card-title">The Sister & Daughter</div>
+                <p>Your sister is your blood. Your dignity lives in hers. A man who couldn't protect his sister's honor
+                  had no honor. Not because women were property - because they were precious. That distinction matters.
+                </p>
+                <p>A daughter is a trust. Something Allah gave you to raise, protect, and release into the world as a
+                  full human being. The Prophet ﷺ said: "Whoever is in charge of any of these girls and treats them well
+                  - they will be a shield for him against the Fire." - <strong>[Bukhari 5649, Muslim 2629]</strong></p>
+                <p>A daughter is not a burden. She is a gift with conditions attached - treat her right. The pre-Islamic
+                  Arabs buried daughters alive. Islam came and called that one of the worst things a human being could
+                  do. That gap between then and now is the entire point.</p>
+              </div>
+
+              <div class="role-card">
+                <div class="role-card-title">The Wife</div>
+                <p>This is the one the internet is most confused about. The red pill said she's a transaction. Radical
+                  feminism said marriage is oppression. Both are wrong.</p>
+                <p>The Quran describes the relationship between a husband and wife in one of the most human verses ever
+                  written: <em>"And He placed between you affection and mercy."</em> - <strong>[Quran 30:21]</strong>
+                  Not a contract. Not a power dynamic. Affection and mercy. Two things that only exist between equals
+                  who chose each other.</p>
+                <p>The Prophet ﷺ was the best example of how to treat a spouse - with gentleness, empathy, and honor. He
+                  never once compared his wives to others, but made each feel secure in their place. And he set the
+                  standard plainly: <em>"The best of you is the one who is best to his wife."</em> - <strong>[Sunan Ibn
+                    Majah 1977]</strong> Not best at earning. Not strongest. Best to his wife. She is not beneath you.
+                  She is beside you. That is what a marriage is supposed to be.</p>
+              </div>
+
+              <div class="callout g">None of this is soft. None of this is weakness. Loving and protecting the women in
+                your life - really doing it, not performing it - is one of the most serious things a man can do. It
+                always was. The internet didn't change that. It just made people forget it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 WARNING SIGNS -->
+      <div class="sec-item" data-i="3">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">04</span>
+            <div><span class="sec-label">Warning Signs</span><span class="sec-hint">How to know the noise has gotten
+                into your head.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>These apply to both men and women. The war has casualties on both sides. Read them honestly.</p>
+
+              <p class="sh">For Men</p>
+              <ul class="pt-list w">
+                <li>You catch yourself thinking about women in general terms - "women are like this," "all women do
+                  that" - rather than as individuals with their own minds and circumstances.</li>
+                <li>Your understanding of women was significantly shaped by red pill creators, manosphere content, or
+                  pornography - and you've never seriously questioned what that did to your baseline.</li>
+                <li>You feel resentment toward women as a category, not just specific people who actually hurt you. You
+                  transferred the pain onto everyone who shares a gender with them.</li>
+                <li>You talk about women differently when they're not in the room. In ways you would never say in front
+                  of your mother, your sister, or your daughter.</li>
+                <li>Respecting a woman feels conditional to you - something she has to earn, not something she's owed as
+                  a human being.</li>
+                <li>You intellectually believe in equality but quietly don't. You'd never say it out loud - but it
+                  shapes how you speak, how you treat, and what you expect.</li>
+                <li>The idea of a woman having authority, rights, or boundaries feels like a personal threat to you
+                  rather than a basic reality of human dignity.</li>
+              </ul>
+              <div class="role-card">
+                <div class="role-card-title">The Prophet ﷺ said</div>
+                <p style="font-size: medium; font-style: italic;">"The best of you is the one who is best to his wife."-
+                  [Sunan Ibn Majah 1977]</p> Not if she earns it. Just best to her.
+              </div>
+              <p class="sh">For Women</p>
+              <ul class="pt-list w">
+                <li>You feel genuine contempt for men as a group - not the specific men who hurt you, but men in
+                  general. You transferred real wounds onto people who had nothing to do with them.</li>
+                <li>You've been told - and started to believe - that needing anyone, especially a man, is weakness. The
+                </li>
+                <li>Marriage or commitment feels like a threat to your identity rather than a choice. That fear wasn't
+                  born in you - it was installed through thousands of hours of content that framed every relationship as
+                  a trap.</li>
+                <li>Your picture of men was built almost entirely from social media horror stories - not balanced by the
+                  actual men in your life who showed up for you, quietly, without making content about it.</li>
+                <li>You measure your worth by how independent you are rather than who you are. Independence is a tool.
+                  It was never supposed to be an identity.</li>
+                <li>You use the worst examples of men to justify a worldview about all of them - the same way you'd
+                  rightfully object if men used the worst examples of women to define the entire gender.</li>
+              </ul>
+              <div class="role-card">
+                <div class="role-card-title">Quran called the relationship between husband and wife</div>
+                <p style="font-size: medium; font-style: italic;">"affection and mercy" (Quran
+                  30:21)</p> | Not a power struggle. Needing people is not weakness. It's what humans are built
+                for.
+              </div>
+
+              <div class="callout">If any of these landed - that's not your fault. It's what happens when you consume
+                thousands of hours of content engineered to make you see the other side as an enemy. But it is your
+                responsibility now that you know. The algorithm gave you the wound. Only you can decide not to keep it.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 ROOT CAUSES -->
+      <div class="sec-item" data-i="4">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">05</span>
+            <div><span class="sec-label">Root Causes</span><span class="sec-hint">Why this actually happened.</span>
+            </div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>Nobody ended up here by accident. The war between men and women has real causes - documented,
+                traceable, and in most cases, deliberately engineered. Here they are.</p>
+
+              <p class="sh">Pornography Destroyed the Baseline</p>
+              <p>For decades, mainstream media - advertising, music, film, and especially pornography - presented women
+                primarily as bodies. Not minds. Not people. Just appearances and availability. Research across multiple
+                countries found that frequent pornography consumption is directly linked to objectifying attitudes
+                toward women - the more it's consumed, the more dehumanized women become in the consumer's mind. <a
+                  href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11861099/" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">PMC
+                  Research ↗</a> A generation of men grew up with this as background noise. You don't notice it
+                consciously. It just rewires your baseline assumptions about what women are - and what they're for. This
+                is the foundation. Everything else sits on top of it.</p>
+
+              <p>The Prophet ﷺ identified the mechanism before any study did: <em>"The eyes commit zina, and their zina
+                  is the look."</em> - <strong>[Bukhari 6243]</strong> A gaze repeated enough times rewires what you
+                see. Science confirmed it centuries later.</p>
+
+              <p class="sh">The Removal of Fathers</p>
+              <p>This one doesn't get talked about enough. 85% of youths in prison come from fatherless homes. 71% of
+                high school dropouts come from fatherless homes. 90% of all homeless and runaway children are from
+                fatherless homes. <a href="https://www.nolongerfatherless.org/statistics" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">No
+                  Longer Fatherless ↗</a></p>
+
+              <p>Research consistently shows that fatherlessness affects boys and girls differently - boys are more
+                likely to develop behavioral problems, aggression, and criminal tendencies, while girls are more likely
+                to struggle with self-esteem, form unhealthy relationships, and engage in early sexual activity as a
+                search for validation. <a href="https://familyreunionusa.org/family-issues/fatherlessness/"
+                  target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Family
+                  Reunion ↗</a> Boys without fathers often don't learn how to treat women - not from a lecture, but from
+                watching. Girls without fathers often spend years trying to fill that gap in ways that leave them
+                exposed. The breakdown of the family didn't just hurt individuals. It severed the generational
+                transmission of how men and women are supposed to relate to each other.</p>
+
+              <p>Islam made the family structure an obligation, not a suggestion. The Prophet ﷺ said: <em>"Every one of
+                  you is a shepherd and is responsible for his flock."</em> - <strong>[Bukhari 893]</strong> A father
+                who abandons his flock doesn't just fail himself. He fails everyone downstream.</p>
+
+              <p class="sh">Hurt People Hurting People</p>
+              <p>Most of the men producing red pill content were genuinely hurt. By rejection, by loneliness, by
+                divorce, by feeling like they didn't matter. Real pain. The problem is that pain - when it doesn't get
+                processed - becomes ideology. And ideology stops being about your specific situation and starts being
+                about an entire gender. The same happened on the other side. Real experiences of abuse, dismissal, and
+                harassment became the lens through which all men get judged. Hurt doesn't justify cruelty. But
+                understanding it is the only way to stop the cycle repeating.</p>
+
+              <p><em>"And do not let the hatred of a people prevent you from being just. Be just - that is closer to
+                  righteousness."</em> - <strong>[Quran 5:8]</strong></p>
+
+              <p class="sh">The Profit Motive of Division</p>
+              <p>This one is simple. Conflict generates engagement. Engagement generates money. Every platform, every
+                content creator, every media outlet that runs on attention has a direct financial incentive to keep men
+                and women angry at each other. The division is a product. You are the consumer of it - and also the raw
+                material it's made from. The effects of this manufactured conflict have been staggering - children from
+                broken, conflict-ridden homes fare far worse across every measurable metric of well-being and mental
+                health. <a
+                  href="https://www.americafirstpolicy.com/issues/issue-brief-fatherlessness-and-its-effects-on-american-society"
+                  target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">America
+                  First Policy ↗</a> The platforms keep running. You pay the price.</p>
+
+              <p class="sh">The Collapse of Spiritual Grounding</p>
+              <p>When people had a shared framework - religious, cultural, traditional - for understanding what men and
+                women are to each other, that framework acted as a stabilizer. When it disappeared and got replaced with
+                individualism, social media, and competing ideologies, nobody had a map anymore. Everyone started
+                navigating alone, toward whoever was screaming the loudest.</p>
+
+              <p>Islam's framework was never just rules. It was a complete map - rights, obligations, roles, and the
+                reason behind all of it. The Quran described the relationship between husband and wife as: <em>"He
+                  created for you mates from among yourselves so that you may find tranquility in them, and He placed
+                  between you affection and mercy."</em> - <strong>[Quran 30:21]</strong> Affection and mercy. Not
+                dominance. Not transaction. Not war. When that map gets thrown out - this is what fills the vacuum.</p>
+
+              <div class="callout g">Understanding these causes doesn't excuse anything. But it means you can address
+                the real problem - instead of spending your life fighting the opposite sex about symptoms.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 WHO BENEFITS -->
+      <div class="sec-item" data-i="5">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">06</span>
+            <div><span class="sec-label">Who Benefits From the War</span><span class="sec-hint">It's not you. It's never
+                you.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+
+              <div class="benefit-row"><strong>Social Media Platforms</strong><span>Gender war content is among the
+                  highest-engagement content on every major platform. Social media thrives on controversy - it rewards
+                  creators who frame gender issues as battles of good vs. evil, casting one gender as the villain. These
+                  narratives reduce complex lived experiences into binary content wars. That is where empathy loses and
+                  monetizable rage is born. <a href="https://www.changeincontent.com/gender-wars-for-more-clicks/"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Change
+                    In Content ↗</a> Platforms package your attention as inventory - more minutes, more clicks, more
+                  return visits bring more ad impressions and higher revenue. Engagement is the commodity sold to
+                  advertisers. Your anger at the opposite sex is a product they sell. <a
+                    href="https://www.csohate.org/2026/02/23/algorithmic-design-gendered-violence/" target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">CSO
+                    Hate ↗</a> And it gets worse - former Facebook public policy director Sarah Wynn-Williams exposed
+                  that the platform actively allowed advertisers to target vulnerable teens during moments of self-doubt
+                  - feeding them beauty product ads when they felt "worthless" or "insecure." The exploitation is
+                  calculated. </span></div>
+
+              <div class="benefit-row"><strong>The Pornography Industry</strong><span>A world where women are seen as
+                  objects is a world where pornography is normalized. Every piece of content that dehumanizes women
+                  makes the industry's product more acceptable - and the industry returns the favor by producing more
+                  dehumanizing content. The emergence and commercialization of AI technologies must be understood in
+                  relation to how sexualized content has long been used as a tool of control over women's bodies and
+                  autonomy. <a href="https://www.csohate.org/2026/02/23/algorithmic-design-gendered-violence/"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">CSO
+                    Hate ↗</a> The dehumanization and the industry reinforce each other deliberately. They always
+                  have.</span></div>
+
+              <div class="benefit-row"><strong>Manosphere Content Creators</strong><span>Courses, books, subscriptions,
+                  coaching programs - a multi-million dollar industry built on telling hurt men that women are the enemy
+                  and that paying for the right information will fix their lives. Online misogyny has evolved into a
+                  profitable digital economy spanning mainstream platforms, alternative ecosystems, and influencer
+                  networks - framed through "red pill" rhetoric that positions misogyny as ideological awakening. <a
+                    href="https://gnet-research.org/2025/12/17/monetising-misogyny-engagement-farming-and-the-tactics-behind-incendiary-online-content/"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">GNET
+                    Research ↗</a> This lack of transparency enables creators to continue selling goods and processing
+                  payments even if social platform restrictions are in place - shielding revenue-generating activity
+                  from scrutiny. They need you to stay angry. An angry man with money is their entire business
+                  model.</span></div>
+
+              <div class="benefit-row"><strong>Radical Ideological Movements</strong><span>Whether on the far right or
+                  far left, ideological movements that run on grievance need the gender war to keep going. Research
+                  shows the largest gender gap in political attitudes ever recorded among Americans under 30 - and it is
+                  being accelerated, amplified, and monetized by the very platforms we use to connect with each other.
+                  <a href="https://medium.com/@TheDailyReflection/the-algorithmic-gender-war-how-social-media-is-tearing-society-apart-012b280c8802"
+                    target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">The
+                    Daily Reflection ↗</a> A man who respects women and a woman who respects men are useless to
+                  movements that need enemies. Reconciliation is the enemy of radicalism. Always has been.</span></div>
+
+              <div class="benefit-row"><strong>The Collapse of the Family</strong><span>High rates of marriage breakdown
+                  - driven by distrust, unrealistic expectations, and the inability to form real partnerships - generate
+                  enormous revenue for legal systems, therapy industries, and adjacent markets. These gender wars serve
+                  to hide the reality that both men and women are suffering under economic systems that fail them. What
+                  we call culture wars are often a deflection from class wars - asking two struggling people to fight
+                  over identity instead of asking why both are overworked, underpaid, and drowning in debt. <a
+                    href="https://www.changeincontent.com/gender-wars-for-more-clicks/" target="_blank"
+                    style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Change
+                    In Content ↗</a> Functional families are not a growth market. Broken ones are.</span></div>
+
+              <div class="callout d">The Quran said it plainly: <em>"And do not follow the footsteps of Satan. Indeed,
+                  he is to you a clear enemy."</em> - <strong>[Quran 2:168]</strong> Every entity listed above profits
+                from the footsteps. Every one of them is worse off the moment you actually see each other as human. Keep
+                that in mind.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 07 ROADMAP -->
+      <div class="sec-item" data-i="6">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">07</span>
+            <div><span class="sec-label">The Roadmap Back</span><span class="sec-hint">Practical. Real. Starting from
+                where you actually are.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>The way back isn't an ideology. It's not a movement or a counter-movement. It's simpler and harder than
+                both - it's going back to seeing women the way Allah made you to see them. As something sacred. As
+                something to protect. Not as a product. Not as an enemy. As the people who are, in every meaningful
+                sense, the foundation of your life.</p>
+
+              <p class="sh">Step 1 - Audit What You've Been Consuming</p>
+              <p>Be honest. How much of your understanding of the opposite sex came from content creators with a
+                financial incentive to keep you angry? From pornography? From social media arguments? The information
+                that built your worldview has a source. Know the source before you trust the worldview.
+              <p>
+
+                The Prophet ﷺ
+                said: <em>"A man follows the religion of his friend - so let each of you look carefully at whom he takes
+                  as a friend."</em> - <strong>[Abu Dawud 4833, Tirmidhi 2378]</strong>
+              </p>
+
+              Your content feed is your friend
+              circle now. Look at it carefully.</p>
+
+              <p class="sh">Step 2 - Separate Real People From Content</p>
+              <p>The women in your actual life - your mother, your sister, your classmates, your colleagues - are not
+                the women in the content you've been consuming. They are real human beings with full lives, not
+                archetypes in someone else's narrative.
+              <p>
+
+                The Quran reminds us: <em>"O mankind, indeed We have created you
+                  from male and female and made you peoples and tribes that you may know one another."</em> -
+                <strong>[Quran 49:13]</strong>
+              </p>
+              Not to fight one another. To know one another. Start with who's actually
+              in front of you.</p>
+
+              <p class="sh">Step 3 - Stop Consuming Content That Feeds the War</p>
+              <p>Red pill channels. Radical feminist accounts. Gender war debate content. Drama reaction videos. All of
+                it. Unfollow, unsubscribe, mute. You're not getting informed. You're getting programmed.
+              <p>
+
+                Allah says in
+                the Quran: <em>"And do not follow that of which you have no knowledge. Indeed, the hearing, the sight
+                  and the heart - about all those one will be questioned."</em> - <strong>[Quran 17:36]</strong>
+              </p>
+              You
+              will be asked what you filled your eyes and ears with. That question is worth thinking about before the
+              next video autoplay.</p>
+
+              <p class="sh">Step 4 - Learn What Respect Actually Looks Like</p>
+              <p>Respect for women isn't performance. It's not holding doors and saying the right things publicly. It's
+                how you talk about women when they're not in the room. It's whether your sister feels safe coming to you
+                with a problem. It's whether your mother feels seen and valued. The Prophet ﷺ set the standard for what
+                private respect looks like - he helped with housework, he mended his own clothes, he never once raised
+                his hand against a woman.
+              <p>
+
+                <em>"The best of you are those who are best to their wives."</em> -
+                <strong>[Sunan Ibn Majah 1977]</strong>
+              </p>
+              Not best in public. Best at home, behind closed doors, where
+              nobody is watching.</p>
+
+              <p class="sh">Step 5 - Understand the Difference Between Rights and War</p>
+              <p>Women having rights - the right not to be abused, the right to be treated as a full human being, the
+                right to dignity - is not the enemy of men. It never was. Islam gave women inheritance rights, divorce
+                rights, and the right to own property in the 7th century - before most of the world had considered the
+                concept.
+              <p>
+
+                <em>"And women shall have rights similar to the rights against them, according to what is
+                  equitable."</em> - <strong>[Quran 2:228]</strong>
+              </p>
+              A man who is secure in who he is does not feel
+              threatened by a woman being treated with dignity. Insecurity is not masculinity.</p>
+
+              <p class="sh">Step 6 - Go Back to the Source</p>
+              <p>Go back to what Islam actually says about women. Not the cultural distortions. Not the extremes
+                weaponized by both sides. The actual texts.
+              <p>
+
+                The Prophet ﷺ was asked who deserves the most from a person
+                - and he said his mother, three times before anyone else. <strong>[Bukhari 5514, Muslim 4621]</strong>
+                He said: <em>"Fear Allah regarding women."</em> - <strong>[Farewell Sermon]</strong> He described the
+                world and said: <em>"The best provision in it is a righteous woman."</em> - <strong>[Muslim
+                  1467]</strong>
+              </p>
+              Not a trophy. Not a transaction. A righteous woman - as the best thing this world has
+              to offer a man. That is the tradition. The abandonment of it is the crisis.</p>
+
+              <p class="sh">Step 7 - See Her as Allah Described Her</p>
+              <p>Allah didn't describe women as a threat, a burden, or an adversary.
+              <p>
+
+                He described them as:
+                <em>"tranquility"</em> - <strong>[Quran 30:21]</strong>.
+              </p>
+              As the ones through whom He extends mercy. As
+              the ones paradise is placed beneath the feet of. As the ones the Prophet ﷺ commanded to be treated with
+              fear of Allah - meaning with full accountability to God for how you treat them. The internet gave you
+              one image of women. Allah gave you another. Choose which one you build your life on.</p>
+
+              <div class="callout g">The goal isn't a perfect ideology about gender. The goal is to be the kind of
+                person the women in your life feel genuinely safe with, genuinely valued by, and genuinely loved by.
+                That was always the standard. It was set 1400 years ago. We just forgot it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 08 ISLAMIC PERSPECTIVE -->
+      <div class="sec-item" data-i="7">
+        <button class="sec-trigger" onclick="toggleSec(this)">
+          <div class="sec-trigger-left">
+            <span class="sec-num">08</span>
+            <div><span class="sec-label">Islamic Perspective</span><span class="sec-hint">Quran, hadith, scholarly
+                insight.</span></div>
+          </div>
+          <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg></div>
+        </button>
+        <div class="sec-body">
+          <div class="sec-content">
+            <div class="cb">
+              <p>The internet didn't invent the question of how men and women should treat each other. Islam answered it
+                1400 years ago - completely, precisely, and in a way no ideology since has matched. Not feminism. Not
+                the red pill. Not any movement built on grievance. What follows is what Islam actually says - not the
+                cultural distortions, not the extremes weaponized by both sides. The actual texts.</p>
+
+              <p class="sh">Where Islam Started</p>
+              <p>Before Islam, the Arab world buried daughters alive. Women were inherited like property. They had no
+                right to own wealth, refuse marriage, or speak in their own defense. The pagan Arabs treated women as
+                mere chattels and objects of sexual pleasure, possessing no rights or position whatsoever. <a
+                  href="https://www.iium.edu.my/deed/articles/woman_quran.html" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">IIUM
+                  ↗</a> Umar ibn al-Khattab - one of the most powerful men in early Islam - said plainly about the
+                pre-Islamic period: <em>"We used to have no regard for women whatsoever."</em> Then Islam came. And
+                everything changed.</p>
+
+              <p>Islam recognized women's full humanity and inherent dignity - granting them inheritance rights,
+                property ownership, consent in marriage, financial independence, and community participation at a time
+                when such rights were virtually nonexistent in most societies. <a
+                  href="https://www.ijfmr.com/papers/2025/2/38850.pdf" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">IJFMR
+                  Research ↗</a> That wasn't 2024. That was the 7th century.</p>
+
+              <p class="sh">Equal in Soul, Complementary in Role</p>
+              <p>Islam's position on gender was never inferiority or superiority. It was equality in origin, dignity,
+                and accountability - with different roles built around different strengths.</p>
+
+              <p><em>"O mankind - fear your Lord, who created you from a single soul and created from it its mate and
+                  dispersed from both of them many men and women."</em> - <strong>[Quran 4:1]</strong></p>
+
+              <p>The Prophet ﷺ said: "Women are the twin halves of men." And the Quran described the relationship
+                between husband and wife in one of the most human verses ever written: <em>"They are a garment for you
+                  and you are a garment for them."</em> - <strong>[Quran 2:187]</strong> Not a power dynamic. Not a
+                transaction. A garment - something that protects, covers, and brings dignity to the other.</p>
+
+              <p>Every man and woman is equal in their humanity and dignity before God. In Islam, nobility and
+                distinction are a function of piety - not of gender, race, wealth, or any other worldly trait. <a
+                  href="https://yaqeeninstitute.org/what-islam-says-about/islam-and-women" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Yaqeen
+                  Institute ↗</a></p>
+
+              <p class="sh">What the Prophet ﷺ Actually Did</p>
+              <p>The Prophet ﷺ didn't just give commands about treating women well. He lived it. He helped with
+                housework. He mended his own clothes. He consulted his wives in matters of the community. He never once
+                raised his hand against a woman. He wept at the death of his daughter. He sat and listened when women
+                came to him with complaints - and the Quran recorded one of those complaints as the opening of an entire
+                Surah.</p>
+
+              <p>He set the standard in one sentence: <em>"The best of you is the one who is best to his wife - and I am
+                  the best among you to my wives."</em> - <strong>[Sunan Ibn Majah 1977]</strong></p>
+
+              <p>And when his companions asked who deserved their best treatment most - he said: <em>"Your mother."</em>
+                Three times. Then, on the fourth: <em>"Your father."</em> - <strong>[Bukhari 5514, Muslim 4621]</strong>
+              </p>
+
+              <p class="sh">What Islam Gave Women That the World Hadn't</p>
+              <p>A woman is the owner of her wealth. - <strong>[Sahih Bukhari]</strong> Her money is hers. Her husband
+                has no claim to it. Umar ibn al-Khattab appointed Samrah bint Nuhayk as chief supervisor of the
+                marketplace - and gave her authority to carry out her role. <a
+                  href="https://hadithoftheday.com/15-rights-women-are-given-in-islam/" target="_blank"
+                  style="display:inline-flex; align-items:center; gap:4px; background:#2a2a2a; color:#ccc; font-size:12px; padding:2px 10px; border-radius:20px; text-decoration:none; border:1px solid #444;">Hadith
+                  of the Day ↗</a> Women held authority. Women were scholars. Aisha (RA) - the Prophet's wife - became
+                one of the greatest hadith scholars in Islamic history, narrated by both men and women for generations.
+                One of the most critical and weighty forms of testimony in Islam is the narration and transmission of
+                hadith - and women were central to that. </p>
+
+              <p class="sh">What the Quran Says About Respect - Directly</p>
+              <p><em>"And dwell with them in kindness. For if you dislike them - perhaps you dislike a thing and Allah
+                  makes therein much good."</em> - <strong>[Quran 4:19]</strong></p>
+
+              <p><em>"And women shall have rights similar to the rights against them, according to what is
+                  equitable."</em> - <strong>[Quran 2:228]</strong></p>
+
+              <p><em>"Whoever does righteous deeds, whether male or female, while being a believer - We will surely give
+                  them a good life."</em> - <strong>[Quran 16:97]</strong></p>
+
+              <p>Equal reward. Equal accountability. Equal dignity. That was always the framework.</p>
+
+              <p class="sh">What Went Wrong</p>
+              <p>Islam didn't fail women. Culture failed women - in the name of Islam. Forced marriages, honor killings,
+                denial of education - these are cultural atrocities that contradict the essence of Islamic principles,
+                not expressions of them. The implementation gap between what the texts actually say and what gets
+                practiced on the ground comes from patriarchal distortions, cultural filters, and educational
+                limitations - not from the Quran or the Sunnah. The tradition is not the problem. The abandonment of it
+                is.</p>
+
+              <div class="callout g">The internet gave you a distorted image of women. The red pill gave you a
+                weaponized one. Islam gave you the real one - a garment, a twin half, a mother whose feet hold paradise,
+                a wife who is the best provision this world has to offer.
+                <p>
+
+                  <em>"The world is provision, and the best
+                    provision of the world is a righteous woman."</em> - <strong>[Muslim 1467]</strong>
+                </p>
+                That was always
+                the truth. We just let the noise bury it.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 REAL TALK -->
+      <!-- <div class="sec-item" data-i="8">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">09</span>
+        <div><span class="sec-label">Real Talk</span><span class="sec-hint">What it actually looks like when the noise gets in your head.</span></div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+
+      <div class="rt-block">
+        <p>I spent two years deep in red pill content. I genuinely thought I was learning the truth about women - how they think, what they want, why they can't be trusted. Then one day my sister came to me crying about something a guy had done to her and my first thought - I'm ashamed to say this - was to question her side of the story. That moment broke something in me. I had consumed so much content about women being manipulative that I applied it to my own sister. That was the day I realized what those two years had actually done to me.</p>
+        <p class="anon">- Anonymous, 21</p>
+      </div>
+
+      <div class="rt-block">
+        <p>I grew up without a father. I didn't know what it was supposed to look like - a man treating a woman with real respect. The only models I had were social media and music. By 17 I had a completely warped picture of what relationships were supposed to be. It took years to undo that and I'm still working on it. I think a lot of guys my age are in the same place and don't know it.</p>
+        <p class="anon">- Anonymous, 20</p>
+      </div>
+
+      <div class="rt-block">
+        <p>As a girl, I got deep into the "independent woman" content. Not because I hated men but because I'd been hurt and it felt like armor. After a while though I realized I'd built walls so high that I couldn't let anyone in, even people who deserved it. The content that was supposed to protect me had turned me into someone who was alone and calling it strength. That's not strength. That's just a different kind of damage.</p>
+        <p class="anon">- Anonymous, 19</p>
+      </div>
+
+      <div class="rt-block">
+        <p>My mom worked her whole life for our family. She never complained. She prayed fajr every day and made sure we did too. She's the strongest person I know. When I started watching content that talked about women like they were weak or unreliable, something felt off - because nothing I was being told matched the woman I watched my whole life. Eventually I stopped watching the content and started paying attention to who was actually in front of me.</p>
+        <p class="anon">- Anonymous, 22</p>
+      </div>
+
+      <div class="callout" style="margin-top:20px;">If you have something real to share, reach out anonymously. This section grows with your stories.</div>
+    </div></div></div>
+  </div> -->
+
+      <!-- 10 FROM US -->
+      <!-- <div class="sec-item" data-i="9">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">10</span>
+        <div><span class="sec-label">From Us</span><span class="sec-hint">A message from the people who made this page.</span></div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <div class="from-us-block">
+        <span class="from-us-tag">From us - the writers</span>
+        <p>Write your message here. This is your space - no format, no structure. Just say what you actually want to say to the person reading this page.</p>
+        <p>Why did you decide to write about this? What do you want the person reading to feel when they're done? What do you know about this from your own life or the people around you? What do you want for them?</p>
+        <p>Make it real. This is the one section that's entirely yours.</p>
+        <p class="from-us-sig">- [Your names here]</p>
+      </div>
+    </div></div></div>
+  </div> -->
+
+    </div>
+  </main>
+
+  <div class="footer">
+  <div class="footer-inner">
+    <p><strong>We're humans, and humans make mistakes.</strong></p>
+    <p>This information is collected through real research and genuine care. Every claim has a source. If something's wrong - tell us. We'd rather be corrected than comfortable.</p>
+    <p style="font-size:14.5px;color:var(--muted2);line-height:1.8;max-width:520px;margin:0 auto 6px;">The Discord is where the real conversation happens. Your story, your questions, your experience. Come in.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;">
+      <span class="cl">Reach out →</span>
+      <a href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1px solid var(--border2);border-radius:6px;background:transparent;color:var(--text);font-family:'Karla',sans-serif;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">
+        <svg width="16" height="13" viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z"/></svg>
+        Join the server
+      </a>
+    </div>
+  </div>
+</div>
+
+  <script>
+    function toggleSec(btn) {
+      const item = btn.closest('.sec-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.sec-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.i) * 80);
+      });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.sec-item').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>

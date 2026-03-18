@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Music — Peace Projection</title>
+<link rel="shortcut icon" href="../Assets/FavIcon.png.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --surface2: #181818;
+  --surface3: #1e1e1e;
+  --border: #252525;
+  --border2: #2e2e2e;
+  --text: #e8e4dc;
+  --muted: #666;
+  --muted2: #888;
+  --accent: #c8a96e;
+  --accent2: #7a9e7e; 
+  --danger: #c0544a;
+  --warn: #b8893a;
+  --tag-bg: #1c1c1c;
+}
+[data-theme="light"] {
+  --bg: #f5f0e8;
+  --surface: #ede8df;
+  --surface2: #e4ddd2;
+  --surface3: #ddd8ce;
+  --border: #cdc4b4;
+  --border2: #c0b8a8;
+  --text: #1a1714;
+  --muted: #8a7f72;
+  --muted2: #6a5f52;
+  --accent: #8a6a2a;
+  --accent2: #3d6b42;
+  --danger: #8b2e28;
+  --warn: #7a5a1a;
+  --tag-bg: #d8d2c8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Karla',sans-serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:54px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:200;backdrop-filter:blur(10px);}
+.home-btn{display:flex;align-items:center;gap:7px;color:var(--muted2);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;background:none;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;transition:color .2s,background .2s;}
+.home-btn:hover{color:var(--accent);background:var(--surface2);}
+.home-btn svg{width:15px;height:15px;}
+.topbar-center{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.theme-toggle{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 14px;cursor:pointer;font-size:13px;color:var(--text);font-family:'Karla',sans-serif;display:flex;align-items:center;gap:6px;transition:border-color .2s;}
+.theme-toggle:hover{border-color:var(--accent);}
+.discord-btn{display:flex;align-items:center;gap:6px;background:#5865F2;color:#fff;border:none;border-radius:20px;padding:5px 14px;font-size:13px;font-family:'Karla',sans-serif;cursor:pointer;text-decoration:none;transition:opacity .2s;}
+.discord-btn:hover{opacity:.85;}
+.discord-btn svg{width:14px;height:14px;flex-shrink:0;}
+
+/* HERO */
+.hero{margin-top:54px;padding:70px 24px 50px;max-width:820px;margin-left:auto;margin-right:auto;text-align:center;}
+.hero-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--danger);margin-bottom:18px;display:block;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,6.5vw,66px);font-weight:900;line-height:1.05;margin-bottom:20px;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:16px;color:var(--muted2);max-width:540px;margin:0 auto 30px;line-height:1.85;}
+.hero-divider{width:50px;height:2px;background:var(--danger);margin:0 auto;opacity:.5;}
+
+/* MAIN */
+.main{max-width:820px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SECTION ACCORDION */
+.section-list{display:flex;flex-direction:column;gap:3px;}
+.sec-item{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);transition:border-color .25s,opacity .4s,transform .4s;}
+.sec-item:hover{border-color:var(--border2);}
+.sec-item.open{border-color:var(--accent);}
+.sec-trigger{width:100%;background:none;border:none;padding:20px 26px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;color:var(--text);transition:background .2s;}
+.sec-trigger:hover{background:var(--surface2);}
+.sec-item.open .sec-trigger{background:var(--surface2);}
+.sec-trigger-left{display:flex;align-items:center;gap:14px;}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.12em;min-width:26px;}
+.sec-label{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--text);display:block;}
+.sec-hint{font-size:12px;color:var(--muted);margin-top:2px;display:block;}
+.sec-arrow{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .2s;color:var(--muted);}
+.sec-item.open .sec-arrow{transform:rotate(180deg);background:var(--accent);color:#000;}
+.sec-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);}
+.sec-item.open .sec-body{max-height:6000px;}
+.sec-content{padding:6px 26px 28px;border-top:1px solid var(--border);}
+
+/* CONTENT ELEMENTS */
+.cb{margin-top:20px;}
+.cb p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:16px;}
+.cb p:last-child{margin-bottom:0;}
+
+.pt-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:8px;}
+.pt-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text);line-height:1.75;}
+.pt-list li::before{content:'—';color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:12px;min-width:14px;margin-top:3px;}
+.pt-list.w li::before{color:var(--warn);}
+.pt-list.d li::before{color:var(--danger);}
+.pt-list.g li::before{color:var(--accent2);}
+
+.callout{background:var(--surface3);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 6px 6px 0;margin:18px 0;font-size:14.5px;line-height:1.8;color:var(--text);}
+.callout.g{border-color:var(--accent2);}
+.callout.d{border-color:var(--danger);}
+.callout.w{border-color:var(--warn);}
+
+.sh{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:700;color:var(--accent);margin:22px 0 9px;}
+
+.ayah-block{background:var(--surface3);border:1px solid var(--border);border-radius:7px;padding:18px 20px;margin:12px 0;}
+.ayah-ar{font-size:21px;text-align:right;direction:rtl;color:var(--accent);font-weight:600;line-height:2;margin-bottom:10px;}
+.ayah-tr{font-size:13.5px;color:var(--muted2);font-style:italic;line-height:1.75;margin-bottom:6px;}
+.ayah-ref{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.1em;}
+
+.hadith-block{background:var(--surface3);border:1px solid var(--border);border-radius:7px;padding:16px 20px;margin:12px 0;}
+.hadith-text{font-size:14.5px;color:var(--text);font-style:italic;line-height:1.85;margin-bottom:8px;}
+.hadith-src{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;}
+
+.rt-block{background:var(--surface3);border:1px solid var(--border);border-radius:7px;padding:20px 20px;margin:12px 0;position:relative;}
+.rt-block::before{content:'"';font-family:'Playfair Display',serif;font-size:54px;color:var(--accent);opacity:.18;position:absolute;top:4px;left:14px;line-height:1;}
+.rt-block p{font-size:14.5px;color:var(--text);line-height:1.9;padding-left:8px;}
+.rt-block .anon{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:12px;padding-left:8px;}
+
+.benefit-row{display:flex;gap:0;align-items:flex-start;background:var(--surface3);border-radius:6px;padding:14px 16px;margin-bottom:8px;}
+.benefit-info strong{display:block;font-size:13.5px;font-weight:600;color:var(--danger);margin-bottom:3px;}
+.benefit-info span{font-size:13px;color:var(--muted2);line-height:1.65;}
+
+.from-us-block{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:28px 30px;margin-top:4px;}
+.from-us-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px;display:block;}
+.from-us-block p{font-size:15.5px;color:var(--text);line-height:1.95;margin-bottom:14px;}
+.from-us-block p:last-of-type{margin-bottom:0;}
+.from-us-sig{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+
+/* SCROLL ANIM */
+.sec-item{opacity:0;transform:translateY(14px);}
+.sec-item.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+.footer{max-width:820px;margin:20px auto 60px;padding:0 24px;}
+.footer-inner{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:26px 28px;text-align:center;}
+.footer-inner p{font-size:14.5px;color:var(--muted2);line-height:1.8;max-width:520px;margin:0 auto 6px;}
+.footer-inner p strong{color:var(--text);}
+.cl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.05em;margin-top:12px;}
+
+@media(max-width:600px){
+  .hero{padding:50px 16px 36px;}
+  .main,.footer{padding-left:14px;padding-right:14px;}
+  .topbar{padding:0 14px;}
+  .topbar-center{display:none;}
+  .sec-trigger{padding:16px 16px;}
+  .sec-content{padding:4px 16px 22px;}
+  .from-us-block{padding:20px 18px;}
+  .discord-btn span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="home-btn" onclick="window.location.href='index.html'">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.75L12 3l9 6.75V21a.75.75 0 01-.75.75H15.75A.75.75 0 0115 21v-5.25H9V21a.75.75 0 01-.75.75H3.75A.75.75 0 013 21V9.75z"/>
+    </svg>
+    Home
+  </button>
+  <span class="topbar-center">PEACE PROJECTION / MUSIC</span>
+  <div class="topbar-right">
+    <a class="discord-btn" href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z"/>
+      </svg>
+      <span>Reach out</span>
+    </a>
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">Light</span>
+    </button>
+  </div>
+</div>
+
+<section class="hero">
+  <span class="hero-tag">The Trap That Feels Like Peace</span>
+  <h1>Music.<br><em>Spiritual Anaesthesia.</em></h1>
+  <p class="hero-sub">Not a lecture. Not a ban. The truth about what music actually does to your heart, your Iman, and your ability to hear anything beyond the noise.</p>
+  <div class="hero-divider"></div>
+</section>
+
+<main class="main">
+<div class="section-list" id="secList">
+
+  <!-- 01 WHAT IS IT -->
+  <div class="sec-item" data-i="0">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">01</span>
+        <div>
+          <span class="sec-label">What Is This Trap?</span>
+          <span class="sec-hint">Plain language, no jargon.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p>The Music Trap is a state of <strong>Spiritual Anaesthesia</strong>. At its core is the Illusion of Sakinah — we mistake the emotional vibe of a song for genuine internal peace. In reality, music acts as a numbing agent that distracts the heart from its natural longing for the Creator, replacing divine connection with artificial frequencies.</p>
+      <p>It functions like a house made of glass: beautiful to look at, seemingly a shelter, but ultimately fragile and incapable of protecting the soul. The heart's natural, innate hunger for Allah is numbed by production and melody, creating a deceptive escape that doesn't solve problems — it paralyzes you and pulls you away from your purpose.</p>
+      <div class="callout d">Psychologically, this trap operates through Emotional Hijacking and the dopamine-driven rush of a beat. As music becomes a constant background for daily life, the brain begins to fuse your identity with playlists — leading to what can be called Protagonist Syndrome. You stop being a participant in reality and start viewing yourself as a character in a cinematic production where every struggle is merely a scene with a soundtrack.</div>
+      <p>Over time this immersion leads to <strong>Spiritual Deafness</strong>. The heart becomes so conditioned to the high-intensity stimulation of musical production that the quiet, powerful recitation of the Quran no longer resonates. Your mood and energy become entirely dictated by a digital file — a level of emotional surrender that belongs exclusively to Allah.</p>
+      <p>When the music finally stops and you are faced with the silence of the night, the emptiness feels twice as heavy — because the heart never learned how to speak to its Lord. It only learned how to listen to others sing about their own confusion.</p>
+    </div></div></div>
+  </div>
+
+  <!-- 02 HOW IT WORKS -->
+  <div class="sec-item" data-i="1">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">02</span>
+        <div>
+          <span class="sec-label">How It Works</span>
+          <span class="sec-hint">The psychology and Islamic insight behind the trap.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p class="sh">The Heart as Soil</p>
+      <p>The companions described the heart as "soil" and music as a substance that physically changes its composition. Ibn Mas'ud (R.A.) stated: <em>"Singing makes hypocrisy grow in the heart just as water makes grass grow."</em> (Shu'abul Iman, 4744). From an Islamic perspective, hypocrisy is a disconnect between the tongue and the heart. Music facilitates this by creating fake emotions — making you feel deep sorrow for a situation you haven't lived, or triumph for a success you haven't earned. This habituates the heart to insincerity, making Ikhlas (sincerity) in worship increasingly difficult.</p>
+
+      <p class="sh">The Dopamine Loop</p>
+      <p>Modern neuroscience confirms what the scholars warned about. When you listen to music, your brain releases dopamine — the same neurotransmitter associated with addictive behaviors. Studies conducted at McGill University show that music activates the striatum, the brain's ancient reward circuit. You aren't just enjoying the song — you are becoming addicted to the anticipation of the next beat or "drop." This directly mirrors the warning in Sahih al-Bukhari (5590), where the Prophet ﷺ grouped musical instruments with intoxicants, highlighting their shared power to numb the intellect and create dependency.</p>
+
+      <p class="sh">Protagonist Syndrome</p>
+      <p>By constantly playing a soundtrack to your life, you stop being an active participant in reality. You begin to romanticize your pain rather than seeking to heal it. Instead of turning to Allah in distress, you find a song that matches your sadness, loop the emotion, and stay stagnant in your struggle. Scholars describe this as a "cluttering of the Qalb" — the heart becomes so crowded with the lyrics and confusion of others that there is no room left for the Sakinah that only the remembrance of Allah provides.</p>
+
+      <p class="sh">Sensory Adaptation — Spiritual Deafness</p>
+      <p>Just as a person accustomed to artificial sweeteners finds natural fruit bland, a heart habituated to high-definition musical production begins to find the pure recitation of the Quran unstimulating. Ibn al-Qayyim noted that the love of the Quran and the love of music cannot coexist in the same heart — the frequencies of the world eventually drown out the Word of Allah. You are left with a brain rewired for distraction and a soul that has lost its sensitivity to Divine Revelation.</p>
+
+      <div class="callout d">The heart cannot hold two conflicting obsessions. As one grows, the other shrinks. Every hour given to music is an hour taken from something that actually heals.</div>
+    </div></div></div>
+  </div>
+
+  <!-- 03 WARNING SIGNS -->
+  <div class="sec-item" data-i="2">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">03</span>
+        <div>
+          <span class="sec-label">Warning Signs</span>
+          <span class="sec-hint">How to know you're already in it.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p>The signs aren't always loud. They are often subtle shifts in how you perceive silence, prayer, and your own emotions.</p>
+      <ul class="pt-list w">
+        <li><strong>Silence Anxiety.</strong> You find it impossible to drive, shower, or walk to the kitchen without a background track. Silence feels uncomfortable because it forces you to face your own thoughts and your distance from Allah.</li>
+        <li><strong>The Last Third Distraction.</strong> When you try to pray or make Dua, lyrics from the last song you heard keep looping in your mind. Your heart is trying to reach the Creator but your brain is replaying a chorus.</li>
+        <li><strong>The Cinematic Escape.</strong> You intentionally play specific songs to feel a certain way — using music to romanticize your sadness or anger instead of taking that emotion to the prayer mat for real healing.</li>
+        <li><strong>Quranic Boredom.</strong> You find the recitation of the Quran dry or plain compared to your playlists. Your heart has become desensitized to the pure Word of Allah.</li>
+        <li><strong>Mood Dependency.</strong> If your headphones die or you're somewhere without music, you feel irritable and drained — as if your batteries are tied to an external digital file.</li>
+        <li><strong>The Halal-ish Justification.</strong> You spend significant time searching for "Lo-fi Islamic" beats or Nasheeds that sound exactly like mainstream pop — looking for loopholes to keep the high while quieting your conscience.</li>
+        <li><strong>Emotional Middleman.</strong> You've stopped knowing how to process feelings without a soundtrack. Sad? You play a sad song. Happy? You play an upbeat track. Music has become the middleman between you and your own feelings.</li>
+        <li><strong>Rushing the Salah.</strong> You view your five daily prayers as commercial breaks. You rush through Sajdah just to get back to your playlist — treating the conversation with Allah as a hurdle to your entertainment.</li>
+        <li><strong>Lyrics as Truth.</strong> You quote song lyrics to describe your life philosophy more often than you quote the Quran or Hadith. The confused, often sinful perspectives of singers are coloring your worldview.</li>
+        <li><strong>The Post-Music Crash.</strong> After a long session of listening, you feel a deep, heavy emptiness when the sound stops. The music didn't fix your loneliness or your pain — it just delayed your awareness of it, leaving the wound wider than before.</li>
+      </ul>
+      <div class="callout">If 3 or more of these are true — music isn't just something you enjoy. It has become something you depend on. That's not a judgment. It's just what the pattern looks like.</div>
+    </div></div></div>
+  </div>
+
+  <!-- 04 ROOT CAUSES -->
+  <div class="sec-item" data-i="3">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">04</span>
+        <div>
+          <span class="sec-label">Root Causes</span>
+          <span class="sec-hint">Why it happens — to understand, not excuse.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p class="sh">The Death of Purposeful Boredom</p>
+      <p>The descent into this trap often begins with the loss of silence. In a world that demands constant stimulation, we have lost the ability to simply be still. Whether standing in line, commuting, or performing mundane tasks, the "itch" to fill every chronological gap has become a reflex. By refusing to let the mind experience natural silence, you invite an artificial guest into your consciousness that never plans to leave. This constant "filler" suffocates the heart's capacity for Tafakkur (deep reflection), replacing the potential for spontaneous connection with Allah with a repetitive digital stream.</p>
+
+      <p class="sh">Loss of the Quranic Rhythm</p>
+      <p>Historically, the "soundtrack" of a Muslim's day was the oral tradition of the Revelation — recited while working, walking, or resting. When the tongue stops moving with the verses of Allah and the heart stops seeking the cadence of Tajweed, a biological and spiritual vacuum is created. The human brain is hardwired to seek pattern and resonance. If it is not fed the Divine frequency, it will naturally hunt for the addictive hooks and melodies of the world to satisfy that innate craving. You didn't just choose music — you likely stopped using the Quran as a living language first.</p>
+
+      <p class="sh">Intellectual and Emotional Laziness in Worship</p>
+      <p>Connecting with Allah requires active effort — learning Arabic, studying Tafsir, practicing the discipline of Khushu. Music offers an easy button for your emotions. It is far simpler to press play on a sad song than to stand in Tahajjud and weep before the Creator. By choosing the passive path, you opted for a cheap version of soul-fulfillment that mimics spiritual depth without requiring any actual spiritual work. The overstimulation of high-definition media has raised your threshold for what feels "real," making the quiet beauty of faith feel boring by comparison.</p>
+
+      <div class="callout g">The causes don't excuse the dependency. But they point toward the real solutions — which are never just "stop listening."</div>
+    </div></div></div>
+  </div>
+
+  <!-- 05 WHO BENEFITS -->
+  <div class="sec-item" data-i="4">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">05</span>
+        <div>
+          <span class="sec-label">Who Benefits & Why They Want You In It</span>
+          <span class="sec-hint">Follow the money and the agenda.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p>To the multi-billion dollar music industry, your vibe is simply a profit margin. Your spiritual numbness is their user retention.</p>
+
+      <div class="benefit-row"><div class="benefit-info"><strong>The Music Industry & Big Tech</strong><span>Streaming platforms are engineered using the same psychological triggers as gambling — to keep you in an endless loop. They don't want you to find genuine peace; they want you to find the next song. The more you rely on digital frequencies to regulate your mood, the more data and revenue they collect. They thrive on your restlessness because a soul that is truly at peace with Allah doesn't need to scroll through endless playlists just to feel okay.</span></div></div>
+
+      <div class="benefit-row"><div class="benefit-info"><strong>Your Own Nafs</strong><span>Your lower self loves the music trap because it offers fake depth without any accountability. The Nafs is naturally lazy — it wants the intense feeling of emotional release without the hard work of worship. While the Quran demands you change your behavior and submit to the Creator, music demands absolutely nothing from you. It allows the Nafs to stay in the driver's seat, romanticizing its own pain and ego while avoiding the ego-shattering reality of being a humble slave to Allah.</span></div></div>
+
+      <div class="benefit-row"><div class="benefit-info"><strong>The Distraction Industry</strong><span>Modern entertainment benefits when you view your life as a cinematic production rather than a spiritual mission. By selling the idea that your life needs a soundtrack, the culture keeps you focused on your image and your vibe rather than your character and your Akhirah. A generation obsessed with its own cinematic emotions is a generation too distracted to lead, too numbed to stand for truth, and too exhausted to revolt. They profit when your energy is spent on a playlist instead of a purpose.</span></div></div>
+
+      <div class="callout d">Nobody in this ecosystem benefits from you finding genuine Sakinah. A soul at rest is a soul that doesn't need their product.</div>
+    </div></div></div>
+  </div>
+
+  <!-- 06 ROADMAP OUT -->
+  <div class="sec-item" data-i="5">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">06</span>
+        <div>
+          <span class="sec-label">The Roadmap Out</span>
+          <span class="sec-hint">Step-by-step. Concrete. Actionable.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p>This isn't about going cold turkey on day one. It's about systematically dismantling a dependency and replacing it with something real.</p>
+
+      <p class="sh">Step 1 — The Safe Zone Strategy</p>
+      <p>Don't try to quit everywhere at once. Pick one specific part of your day — your morning routine or your commute — and declare it a Music-Free Zone. Once you feel comfortable in that small pocket of silence or Dhikr, expand the zone. This builds your silence muscles without overwhelming your system.</p>
+
+      <p class="sh">Step 2 — The Instrumental Pivot</p>
+      <p>If lyrics are what's hijacking your emotions and feeding Protagonist Syndrome, start by switching to Duff tracks or vocal-only Nasheeds. This removes the storytelling element that traps your ego while still providing the background noise your brain is currently addicted to. Lower the intensity of the hit while you transition.</p>
+
+      <p class="sh">Step 3 — Build a Gateway Quran Playlist</p>
+      <p>The Quran shouldn't feel like a chore. Find 2 or 3 reciters whose voices you genuinely find beautiful — like Mishary Rashid or Abdul Rahman Mossad. Don't feel pressured to start with long Surahs. Start with the short, rhythmic ones at the end of the Quran (Juz Amma) that have a natural beat and cadence a music-accustomed ear can follow.</p>
+
+      <p class="sh">Step 4 — The ISO Principle (Gradual Mood Shift)</p>
+      <p>Psychologically, we listen to music that matches our mood. Instead of jumping from a sad song straight to the Quran, use a stepping stone — an educational podcast or a story of the Sahaba first. Once your mood has stabilized, move toward specific Surahs related to your feelings. Make the spiritual jump feel less steep.</p>
+
+      <p class="sh">Step 5 — The 1-for-1 Swap</p>
+      <p>Every time you listen to a song, challenge yourself to listen to one short Islamic reminder or one page of Quran translation immediately after. This creates a spiritual tax on your music habit. Eventually, the beauty of the reminder will start to outweigh the temporary high of the song.</p>
+
+      <p class="sh">Step 6 — Audit Your Triggers</p>
+      <p>Identify why you press play. Is it boredom? Loneliness? Stress? Once you know the trigger, find a non-musical way to handle it. If you're bored, call a friend. If you're stressed, try 5 minutes of Istighfar. By addressing the root cause, you reduce the need for the musical anesthesia.</p>
+
+      <p class="sh">Step 7 — The Lyrics-to-Lisan Technique</p>
+      <p>Take the energy you used to spend memorizing lyrics and redirect it toward memorizing small Duas or verses. When a song gets stuck in your head, fight it by repeating a simple Dhikr on loop: <em>SubhanAllahi wa bihamdihi, SubhanAllahi al-Azeem.</em> You are overwriting bad data with good data.</p>
+
+      <p class="sh">Step 8 — Clean Your Social Media Feed</p>
+      <p>Music is often forced on you through scrolling. Mute the sound on your platform and only unmute when someone is actually talking. Follow pages that post no music content. Stop posting songs on your stories — replace it with nature sounds, Nasheed vocals, or silence. Your feed shapes your default state more than you think.</p>
+
+      <p class="sh">Step 9 — The Dua of Substitution</p>
+      <p>Ask Allah specifically for what you are missing. Instead of just asking to stop music, ask: <em>"O Allah, replace the love of music in my heart with the love of Your Word."</em> You aren't just losing a habit — you are asking for a superior replacement. That shift in framing changes everything.</p>
+
+      <div class="callout g">The goal is not silence for its own sake. The goal is a heart that finally has enough quiet in it to hear something real.</div>
+    </div></div></div>
+  </div>
+
+  <!-- 07 ISLAMIC PERSPECTIVE -->
+  <div class="sec-item" data-i="6">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">07</span>
+        <div>
+          <span class="sec-label">Islamic Perspective</span>
+          <span class="sec-hint">Quran, hadith, and duas.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+
+      <p class="sh">The Deception of Idle Entertainment</p>
+      <div class="ayah-block">
+        <p class="ayah-tr">"But there are some who employ theatrics, only to lead others away from Allah's Way — without any knowledge — and to make a mockery of it. They will suffer a humiliating punishment."</p>
+        <p class="ayah-ref">Quran 31:6</p>
+      </div>
+      <p>The scholars of Tafsir, including Ibn Abbas and Ibn Mas'ud (R.A.), identified "lahw al-hadith" (idle entertainment) in this verse as referring to music and song. The verse doesn't just warn against sin — it warns against the distraction that pulls people away from Allah's path without them even realizing it's happening.</p>
+
+      <p class="sh">Where Sakinah Actually Lives</p>
+      <div class="ayah-block">
+        <p class="ayah-tr">"Those who believe and whose hearts find comfort in the remembrance of Allah. Surely in the remembrance of Allah do hearts find comfort."</p>
+        <p class="ayah-ref">Quran 13:28</p>
+      </div>
+      <p>This verse clarifies that the Sakinah many seek in melodies is actually placed by Allah exclusively in His remembrance — Dhikr. Seeking it in music is seeking a mirage. The feeling is real. The source is wrong.</p>
+
+      <p class="sh">The Heart's Sensitivity</p>
+      <div class="hadith-block">
+        <p class="hadith-text">"The likeness of the heart is that of a feather blown about by the wind in the desert."</p>
+        <p class="hadith-src">Sunan Ibn Majah 88</p>
+      </div>
+      <p>This hadith explains why music is so dangerous — it acts as a "wind" that easily flips the heart's state. What you feed your ears shapes which direction your heart faces. Guard it.</p>
+
+      <p class="sh">The Prophet's ﷺ Warning on Musical Instruments</p>
+      <div class="hadith-block">
+        <p class="hadith-text">The Prophet ﷺ said there will be people from his Ummah who will make lawful: fornication, silk, alcohol, and musical instruments (Ma'azif).</p>
+        <p class="hadith-src">Sahih al-Bukhari 5590</p>
+      </div>
+      <p>The grouping of musical instruments with intoxicants is not coincidental. Both numb the intellect, both create dependency, and both are listed together as things people will rationalize into permissibility — which is exactly what we see today.</p>
+
+      <p class="sh">Music Growing Nifaq in the Heart</p>
+      <div class="hadith-block">
+        <p class="hadith-text">"Singing makes hypocrisy grow in the heart just as water makes grass grow."</p>
+        <p class="hadith-src">Ibn Mas'ud (R.A.) — Shu'abul Iman 4744</p>
+      </div>
+      <p>Nifaq — hypocrisy — is a disconnect between what the heart feels and what the tongue says. Music conditions the heart to perform emotions it hasn't genuinely experienced, making Ikhlas (sincerity) in worship harder and harder to reach.</p>
+
+      <p class="sh">Dua — To Taste the Sweetness of the Quran</p>
+      <div class="ayah-block">
+        <div class="ayah-ar">اللَّهُمَّ اجْعَلِ الْقُرْآنَ رَبِيعَ قَلْبِي وَنُورَ صَدْرِي وَجَلَاءَ حُزْنِي وَذَهَابَ هَمِّي</div>
+        <p class="ayah-tr">"O Allah, make the Quran the spring of my heart, the light of my chest, the banisher of my sadness, and the reliever of my distress."</p>
+        <p class="ayah-ref">Prophetic Dua — Ahmad</p>
+      </div>
+      <p>This Dua asks Allah to make the Quran provide the emotional relief and light that a person previously sought in music. Read it. Mean it. It is the direct spiritual replacement.</p>
+
+      <p class="sh">Dua — For a Heart That Still Fears</p>
+      <div class="ayah-block">
+        <div class="ayah-ar">اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلَاهَا</div>
+        <p class="ayah-tr">"O Allah, grant to my soul the sense of righteousness and purify it, for You are the Best Purifier thereof. You are its Protecting Friend and its Guardian."</p>
+        <p class="ayah-ref">Sahih Muslim 2722</p>
+      </div>
+      <p>When the heart has been numbed by overstimulation and struggles to feel Khushu in prayer, this Dua is the plea for Allah to restore its sensitivity — to purify what has been clouded by noise.</p>
+
+      <p class="sh">Dua — For Steadfastness After Guidance</p>
+      <div class="ayah-block">
+        <div class="ayah-ar">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ</div>
+        <p class="ayah-tr">"Our Lord! Do not let our hearts deviate after You have guided us. Grant us Your mercy. You are indeed the Giver of all gifts."</p>
+        <p class="ayah-ref">Quran 3:8</p>
+      </div>
+      <p>This is the Dua of those who have been guided and fear losing that guidance. When you've tasted a moment of genuine Khushu or connection with Allah and fear slipping back into the noise — recite this.</p>
+
+      <div class="callout g">The Quran was revealed as a cure. Not a reward for those who are already spiritually well. It's medicine for hearts that are sick — including the ones that have been anesthetized by sound.</div>
+
+    </div></div></div>
+  </div>
+
+  <!-- 08 REAL TALK -->
+  <!-- <div class="sec-item" data-i="7">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">08</span>
+        <div>
+          <span class="sec-label">Real Talk</span>
+          <span class="sec-hint">Raw, firsthand, unpolished. No performance.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <p>These are real accounts. Not success stories. Not cautionary tales. Just what it actually looks like.</p>
+
+      <div class="rt-block">
+        <p>I didn't realize how bad it was until Ramadan. I tried to read Quran after Tarawih and I genuinely couldn't focus for more than two minutes. Lyrics kept running through my head. I'd been filling every quiet moment for years — commute, gym, falling asleep. My brain had forgotten how to be still. That was the moment I understood it wasn't just a habit. It was a dependency.</p>
+        <p class="anon">— Anonymous, 20</p>
+      </div>
+
+      <div class="rt-block">
+        <p>I used music to feel things I wasn't feeling in real life. When I was numb, I'd put on something emotional and convince myself I was going through something deep. Looking back, I was using other people's pain as a substitute for my own spiritual work. The music gave me the feeling of depth without any of the actual growth.</p>
+        <p class="anon">— Anonymous, 22</p>
+      </div>
+
+      <div class="rt-block">
+        <p>The thing that shocked me most wasn't how hard it was to stop — it was how loud the silence was at first. Like genuinely uncomfortable. I didn't know what to do with my own thoughts. After a few weeks of sitting with it, I started making Dhikr in those quiet moments almost automatically. My brain needed to fill the gap and I gave it something better to fill it with.</p>
+        <p class="anon">— Anonymous, 19</p>
+      </div>
+
+      <div class="rt-block">
+        <p>I kept telling myself Nasheeds were the same thing. So I switched to "Islamic music" with full production and beats. My heart felt exactly the same — stimulated but empty. The shift only happened when I went vocal-only, then eventually to actual recitation. There's a difference between sound that entertains and sound that actually reaches something in your chest.</p>
+        <p class="anon">— Anonymous, 21</p>
+      </div>
+
+      <div class="callout" style="margin-top:20px;">If you have something real to share, reach out anonymously. This section will grow.</div>
+    </div></div></div>
+  </div> -->
+
+  <!-- 09 FROM US -->
+  <!-- <div class="sec-item" data-i="8">
+    <button class="sec-trigger" onclick="toggleSec(this)">
+      <div class="sec-trigger-left">
+        <span class="sec-num">09</span>
+        <div>
+          <span class="sec-label">From Us</span>
+          <span class="sec-hint">A message from the people who made this page.</span>
+        </div>
+      </div>
+      <div class="sec-arrow"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></div>
+    </button>
+    <div class="sec-body"><div class="sec-content"><div class="cb">
+      <div class="from-us-block">
+        <span class="from-us-tag">A note from us — the writers</span>
+        <p>Write your message here. This is your space — speak directly to the reader. No format, no structure required. Just say what you actually want to say to the person reading this.</p>
+        <p>Make it personal. This is the one section that's entirely yours.</p>
+        <p class="from-us-sig">— [Your names here]</p>
+      </div>
+    </div></div></div>
+  </div> -->
+
+</div><!-- /section-list -->
+</main>
+
+<div class="footer">
+  <div class="footer-inner">
+    <p><strong>We're humans, and humans make mistakes.</strong></p>
+    <p>This information is collected through real research and genuine care. Every claim has a source. If something's wrong — tell us. We'd rather be corrected than comfortable.</p>
+    <p style="font-size:14.5px;color:var(--muted2);line-height:1.8;max-width:520px;margin:0 auto 6px;">The Discord is where the real conversation happens. Your story, your questions, your experience. Come in.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;">
+      <span class="cl">Reach out →</span>
+      <a href="https://discord.gg/USDMB6SEFp" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1px solid var(--border2);border-radius:6px;background:transparent;color:var(--text);font-family:'Karla',sans-serif;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border2)'">
+        <svg width="16" height="13" viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M60.1 4.9A58.6 58.6 0 0 0 45.5.9a40.6 40.6 0 0 0-1.8 3.7 54.2 54.2 0 0 0-16.3 0A40 40 0 0 0 25.6.9 58.5 58.5 0 0 0 11 4.9C1.6 19.5-1 33.7.3 47.7a59 59 0 0 0 18 9.1 44.5 44.5 0 0 0 3.8-6.2 38.4 38.4 0 0 1-6-2.9l1.5-1.1a42.2 42.2 0 0 0 36 0l1.5 1.1a38.4 38.4 0 0 1-6 2.9 44.5 44.5 0 0 0 3.8 6.2 58.8 58.8 0 0 0 18-9.1c1.5-15.7-2.5-29.8-10.8-42.7ZM23.7 39.2c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Z"/></svg>
+        Join the server
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleSec(btn) {
+  const item = btn.closest('.sec-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.sec-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+  document.getElementById('themeLabel').textContent = isDark ? 'Dark' : 'Light';
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), parseInt(e.target.dataset.i) * 80);
+  });
+}, {threshold: 0.04});
+document.querySelectorAll('.sec-item').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

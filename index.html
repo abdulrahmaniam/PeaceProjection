@@ -5,7 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peace Projection</title>
-<link rel="shortcut icon" href="../Assets/FavIcon.png.png" type="image/x-icon">
+
+  <title>Peace Projection | Digital Resistance</title>
+<meta name="title" content="Peace Projection | Digital Resistance">
+<meta name="description" content="Tools to protect the Muslim mind, restore focus, and reclaim your time for the sake of Allah. No ads. No trackers.">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peaceprojection.netlify.app/">
+<meta property="og:title" content="Peace Projection | Digital Resistance">
+<meta property="og:description" content="Tools to protect the Muslim mind and restore focus. Build your Taqwa.">
+<meta property="og:image" content="https://peaceprojection.netlify.app/PPPreview.png">
+
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://peaceprojection.netlify.app/">
+<meta property="twitter:title" content="Peace Projection | Digital Resistance">
+<meta property="twitter:description" content="Tools to protect the Muslim mind and restore focus.">
+<meta property="twitter:image" content="https://peaceprojection.netlify.app/PPPreview.png">
+
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+<link rel="shortcut icon" href="./FavIcon.png.png" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,81 +31,217 @@
     rel="stylesheet" />
 
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
+    :root {
+  /* DARK MODE: "The Deep Forest" */
+  --bg: #050805;           /* Almost black, but with a hint of green */
+  --bg2: #0a0f0a;          /* Slightly lighter depth */
+  --text: #e0e6e0;         /* Soft white with a touch of mint */
+  --text-muted: #8a968a;   /* Muted sage */
+  --text-dim: #4a544a;     /* Darker sage for secondary details */
+  
+  --accent: #3dbd8a;       /* Your favorite green - used for primary hits */
+  --accent-dim: #2a7a5a;   /* Deep emerald for secondary elements */
+  --accent-glow: rgba(61, 189, 138, 0.15);
+  
+  --accent2: #7a9e7e;      /* Earthy sage */
+  --border: rgba(255, 255, 255, 0.05);
+  --border-accent: rgba(61, 189, 138, 0.3);
+  
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Crimson Pro', Georgia, serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+
+[data-theme="light"] {
+  /* LIGHT MODE: "The Ivory Grove" */
+  --bg: #f7f9f7;           /* Very clean, cool off-white */
+  --bg2: #edf1ed;          /* Subtle depth for cards/containers */
+  --text: #0d1a14;         /* Deep Obsidian Green - THE key to readability */
+  --text-muted: #3d5c4d;   /* Dark forest muted text */
+  --text-dim: #708a7e;     /* Medium sage */
+  
+  --accent: #1b4332;       /* Strong, authoritative dark green */
+  --accent-dim: #2d6a4f;   /* Lighter, more vibrant forest green */
+  --accent2: #40916c;      /* Mid-tone green for variety */
+  --green: #1b4332;        /* Matching primary for consistency */
+  
+  --border: rgba(27, 67, 50, 0.1);
+  --border-accent: rgba(27, 67, 50, 0.2);
+  --accent-glow: rgba(27, 67, 50, 0.05);
+}
+
+    * {
       margin: 0;
       padding: 0;
-    }
-
-    :root {
-      --bg: #0a0a0a;
-      --bg-card: #0f0f0f;
-      --bg-card2: #141407;
-      --text: #f0e6c8;
-      --text-muted: #8a7d5a;
-      --accent: #2d6a4f;
-      --accent-dim: #1e4a37;
-      --accent-glow: rgba(45, 106, 79, 0.15);
-      --border: #1e1c12;
-      --border-card: #2a2710;
-    }
-
-    [data-theme="light"] {
-      --bg: #faf6e9;
-      --bg-card: #ffffff;
-      --bg-card2: #f2edda;
-      --text: #1a1506;
-      --text-muted: #6b5e38;
-      --accent: #1b4332;
-      --accent-dim: #2d6a4f;
-      --accent-glow: rgba(27, 67, 50, 0.1);
-      --border: #d9cfb0;
-      --border-card: #cec49a;
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      transition: background 0.6s ease, color 0.6s ease;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--sans);
       font-weight: 300;
-      line-height: 1.6;
-      transition: background 0.35s ease, color 0.35s ease;
       overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.6s ease, color 0.6s ease;
     }
 
-    /* ── TOGGLE ─────────────────────────── */
-    #theme-toggle {
-      position: fixed;
-      top: 1.25rem;
-      right: 1.25rem;
-      z-index: 999;
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      color: var(--text);
-      width: 2.4rem;
-      height: 2.4rem;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      transition: background 0.3s, border-color 0.3s, transform 0.2s;
-    }
 
-    #theme-toggle:hover {
-      transform: scale(1.1);
-      border-color: var(--accent);
-    }
+
+/* Nav menu */
+/* Positioning the Dock */   .glass-nav {
+  position: fixed;
+  top: 25px;
+  left: 50% !important; /* !important to override whatever is breaking it */
+  transform: translateX(-50%) !important;
+  z-index: 10000;
+  width: max-content;
+/* } */
+/* The outer wrapper should have ZERO background or blur */
+/* .glass-nav { */
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The actual bar is the ONLY thing that should be glassy */
+.nav-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1) !important; 
+  backdrop-filter: blur(15px) saturate(50%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(50%) !important;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  /* This prevents the blur from 'leaking' out */
+  overflow: hidden; 
+/* } */
+/* .nav-container { */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    
+    /* 1. Use RGBA for transparency (0.1 is 10% opacity) */
+    background: rgba(255, 255, 255, 0.00001) !important; 
+    
+    /* 2. This creates the frost */
+    backdrop-filter: blur(15px) saturate(2%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(2%);
+    
+    /* 3. The border 'edge' makes it look like glass */
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 40px;
+    
+    /* 4. Shadow for depth */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+/* Standard Links */
+.nav-item {
+  color: var(--text);
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover State */
+.nav-item:hover {
+  /* color: #fff; */
+  color: var(--text);
+
+  background: var(--accent-glow);
+}
+
+/* Active State (The 'Focus' look) */
+.nav-item.active {
+  /* color: #fff; */
+  color: var(--text);
+
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--border-card);
+}
+
+/* The Divider Line */
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--bg-card);
+  margin: 0 8px;
+}
+
+/* Action Icons */
+.nav-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+
+.nav-icon-btn:hover {
+  background: var(--bg-card);
+  transform: scale(1.1);
+}
+@media (max-width: 768px) {
+  .glass-nav {
+    top: 12px; /* Move it closer to the top to save vertical space */
+    width: 92%; /* Forces it to stay inside the screen boundaries */
+    max-width: 400px;
+  }
+
+  .nav-container {
+    gap: 2px; /* Tighten the gap so items don't push each other out */
+    padding: 6px 10px;
+    justify-content: space-between; /* Evenly distributes items across the small bar */
+  }
+
+  .nav-item {
+    font-size: 11px; /* Smaller text so everything fits on one line */
+    padding: 6px 8px; /* Shorter pills */
+  }
+
+  .nav-icon-btn {
+    padding: 6px;
+    font-size: 13px;
+  }
+
+  .nav-divider {
+    margin: 0 4px; /* Tiny divider space */
+  }
+}
+
+
+
+
+
 
     /* ── HERO ────────────────────────────── */
     #hero {
+user-select: none;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
@@ -155,6 +309,7 @@
     }
 
     .cta-btn {
+      user-select: none;
       display: inline-block;
       margin-top: 2.5rem;
       padding: 0.85rem 2.25rem;
@@ -272,31 +427,36 @@
       max-width: 22ch;
     }
 
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-      gap: 1px;
-      background: var(--border);
-    }
-
-    .module-card {
-      background: var(--bg-card);
-      padding: 2rem 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      position: relative;
-      transition: background 0.2s;
-      border: 1px solid transparent;
-      margin: -1px;
-      /* overlap grid lines */
-    }
-
+   
     .module-card:hover {
       background: var(--bg-card2);
       border-color: var(--accent);
       z-index: 1;
     }
+.modules-grid {
+  display: grid;
+  /* Force exactly 5 equal columns */
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  gap: 0; /* Keeps the clean, connected look from your screenshot */
+  background: var(--bg); /* Ensures gaps are invisible */
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Ensure the cards look uniform */
+.module-card {
+  border-right: 1px solid var(--border);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg); /* Match the background exactly */
+}
+
+/* Remove the border from the very last card */
+.module-card:last-child {
+  border-right: none;
+}
 
     .module-number {
       font-size: 0.68rem;
@@ -371,6 +531,7 @@
     }
 
     .discord-btn {
+      user-select: none;
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
@@ -414,7 +575,23 @@
       color: var(--text-muted);
       letter-spacing: 0.06em;
     }
+@media (max-width: 1024px) {
+  .modules-grid {
+    /* Switch to 2 columns on tablets */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
+@media (max-width: 600px) {
+  .modules-grid {
+    /* Switch to 1 column on phones */
+    grid-template-columns: 1fr;
+  }
+  .module-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
     /* ── ANIMATIONS ──────────────────────── */
     @keyframes fadeUp {
       from {
@@ -454,9 +631,23 @@
 </head>
 
 <body>
+<nav class="glass-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-item">Home</a>
+    
+    <a href="/#modules" class="nav-item">Modules</a>
+    
+    <a href="/#dev-portal" class="nav-item">Labs</a>
+    
+    <a href="https://discord.gg/USDMB6SEFp" target="_blank" class="nav-item">Discord</a>
+    
+    <div class="nav-divider"></div>
+    
+    <button class="nav-icon-btn" title="Search">🔍</button>
+    <button id="theme-toggle" class="nav-icon-btn" title="Toggle Theme">🌙</button>
+  </div>
+</nav>
 
-  <!-- THEME TOGGLE -->
-  <button id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark">🌙</button>
 
   <!-- HERO -->
   <section id="hero">
@@ -484,7 +675,7 @@
     <div class="intro-card reveal">
       <blockquote>
         Hi. I'm you, just a few years ahead. Doing the same thing you
-        do | just the difference is I do it <strong>for Allah and for mankind.</strong>Not with any regrets, validation or to impress anyone. Me and my friend were like you. We'll get you
+        do, just the difference is I do it <strong>for Allah and for mankind.</strong>Not with any regrets, validation or to impress anyone. Me and my friend were like you. We'll get you
         out. Just be honest with yourself.
       </blockquote>
       <span class="intro-tag">LOST · FOUND · STILL GOING</span>
@@ -503,7 +694,7 @@
         <span class="module-name">Social Media</span>
         <p class="module-desc">The scroll that never ends. Why it hooks you and how to unhook.</p>
         
-        <a href="./social-media.html">
+        <a href="/social-media.html">
         <button class="module-enter" href="./social-media.html">
             Enter
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -618,7 +809,36 @@
       </div> -->
     </div>
   </section>
+<section id="dev-portal" style="padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 6vw, 5rem); border-top: 1px solid var(--border);">
+  <p class="section-label reveal">Current Status: Active</p>
+  <h2 class="section-title reveal" style="margin-bottom: 2rem;">Development Labs</h2>
+  
+  <div class="intro-card reveal" style="max-width: 100%; display: flex; flex-direction: column; gap: 1.5rem; background: var(--bg-card2); border: 1px solid var(--accent);">
+    <div style="font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 700; color: var(--text);">
+      Building the <em style="color: var(--accent); font-style: italic;">Alternatives.</em>
+    </div>
+    
+    <p style="font-size: 1rem; color: var(--text-muted); max-width: 65ch; line-height: 1.8;">
+      We stopped complaining about the noise and started opening our editors. Our labs are focused on engineering tools that respect your attention and protect your Iman. This isn't just code; it is functional resistance.
+    </p>
 
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+      <a href="./projects.html" class="cta-btn" style="margin-top: 0; padding: 0.7rem 2rem;">Explore Projects</a>
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;">
+        <span style="width: 8px; height: 8px; background: #3dbd8a; border-radius: 50%; display: inline-block; animation: pulse 2s infinite;"></span>
+        System Online: Taqwa v1.0
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(61, 189, 138, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(61, 189, 138, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(61, 189, 138, 0); }
+  }
+</style>
   <!-- SUPPORT -->
   <section id="support">
     <div class="support-inner">
@@ -644,13 +864,21 @@
 
   <script>
     // Theme toggle
-    const toggle = document.getElementById('theme-toggle');
+    const themeToggle = document.getElementById('theme-toggle');
     const html = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
 
-    toggle.addEventListener('click', () => {
-      const isDark = html.dataset.theme === 'dark';
-      html.dataset.theme = isDark ? 'light' : 'dark';
-      toggle.textContent = isDark ? '🌙' : '☀️';
+    if (savedTheme === 'light') {
+      html.setAttribute('data-theme', 'light');
+      if(themeToggle) themeToggle.textContent = '☀️';
+    }
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      const isLight = html.getAttribute('data-theme') === 'light';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
     });
 
     // Scroll reveal

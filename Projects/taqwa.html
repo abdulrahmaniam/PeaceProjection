@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taqwa | PeaceProjection</title>
+  <link rel="shortcut icon" href="../FavIcon.png.png" type="image/x-icon">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+   :root {
+  /* DARK MODE: "The Deep Forest" */
+  --bg: #050805;           /* Almost black, but with a hint of green */
+  --bg2: #0a0f0a;          /* Slightly lighter depth */
+  --text: #e0e6e0;         /* Soft white with a touch of mint */
+  --text-muted: #8a968a;   /* Muted sage */
+  --text-dim: #4a544a;     /* Darker sage for secondary details */
+  
+  --accent: #3dbd8a;       /* Your favorite green - used for primary hits */
+  --accent-dim: #2a7a5a;   /* Deep emerald for secondary elements */
+  --accent-glow: rgba(61, 189, 138, 0.15);
+  
+  --accent2: #7a9e7e;      /* Earthy sage */
+  --border: rgba(255, 255, 255, 0.05);
+  --border-accent: rgba(61, 189, 138, 0.3);
+  
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Crimson Pro', Georgia, serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+
+[data-theme="light"] {
+  /* LIGHT MODE: "The Ivory Grove" */
+  --bg: #f7f9f7;           /* Very clean, cool off-white */
+  --bg2: #edf1ed;          /* Subtle depth for cards/containers */
+  --text: #0d1a14;         /* Deep Obsidian Green - THE key to readability */
+  --text-muted: #3d5c4d;   /* Dark forest muted text */
+  --text-dim: #708a7e;     /* Medium sage */
+  
+  --accent: #1b4332;       /* Strong, authoritative dark green */
+  --accent-dim: #2d6a4f;   /* Lighter, more vibrant forest green */
+  --accent2: #40916c;      /* Mid-tone green for variety */
+  --green: #1b4332;        /* Matching primary for consistency */
+  
+  --border: rgba(27, 67, 50, 0.1);
+  --border-accent: rgba(27, 67, 50, 0.2);
+  --accent-glow: rgba(27, 67, 50, 0.05);
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* ── GLASS NAV ────────────────────── */
+   .glass-nav {
+  position: fixed;
+  top: 25px;
+  left: 50% !important; /* !important to override whatever is breaking it */
+  transform: translateX(-50%) !important;
+  z-index: 10000;
+  width: max-content;
+/* } */
+/* The outer wrapper should have ZERO background or blur */
+/* .glass-nav { */
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The actual bar is the ONLY thing that should be glassy */
+.nav-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1) !important; 
+  backdrop-filter: blur(15px) saturate(50%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(50%) !important;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  /* This prevents the blur from 'leaking' out */
+  overflow: hidden; 
+/* } */
+/* .nav-container { */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    
+    /* 1. Use RGBA for transparency (0.1 is 10% opacity) */
+    background: rgba(255, 255, 255, 0.00001) !important; 
+    
+    /* 2. This creates the frost */
+    backdrop-filter: blur(15px) saturate(2%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(2%);
+    
+    /* 3. The border 'edge' makes it look like glass */
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 40px;
+    
+    /* 4. Shadow for depth */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+    .nav-item {
+      color: var(--text);
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(201, 168, 76, 0.1);
+    }
+
+.nav-item.active {
+  color:var(--text)
+}
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 8px;
+    }
+
+    .nav-icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      font-size: 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(68, 77, 90, 0);
+      transform: scale(1.1);
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+@media (max-width: 768px) {
+  .glass-nav {
+    top: 12px; /* Move it closer to the top to save vertical space */
+    width: 92%; /* Forces it to stay inside the screen boundaries */
+    max-width: 400px;
+  }
+
+  .nav-container {
+    gap: 2px; /* Tighten the gap so items don't push each other out */
+    padding: 6px 10px;
+    justify-content: space-between; /* Evenly distributes items across the small bar */
+  }
+
+  .nav-item {
+    font-size: 11px; /* Smaller text so everything fits on one line */
+    padding: 6px 8px; /* Shorter pills */
+  }
+
+  .nav-icon-btn {
+    padding: 6px;
+    font-size: 13px;
+  }
+
+  .nav-divider {
+    margin: 0 4px; /* Tiny divider space */
+  }
+}
+
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: transparent;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .discord-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #5865F2;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .discord-btn:hover {
+      opacity: .85;
+    }
+
+    .discord-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.3s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #home {
+      text-align: center;
+      align-items: center;
+    }
+
+    .main-title {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 15vw, 9rem);
+      font-style: italic;
+      line-height: 0.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .tagline {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .reveal-box {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s cubic-bezier(0.17, 0.84, 0.44, 1);
+    }
+
+    .reveal-box.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .big-text {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      line-height: 1.7;
+      color: var(--text);
+      opacity: 0.85;
+      margin-bottom: 2.5rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 4px 12px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 1rem;
+      border-radius: 2px;
+    }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+
+    .link-row:hover {
+      padding-left: 15px;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .link-row h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+
+    .link-row span {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      opacity: 0.5;
+    }
+
+    /* COLLAB CARD AT BOTTOM */
+    .collab-footer {
+      border: 1px solid var(--border);
+      padding: 3rem;
+      text-align: center;
+      margin-top: 4rem;
+      background: rgba(201, 168, 76, 0.03);
+      position: relative;
+    }
+
+    .collab-footer h4 {
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+    }
+
+    footer {
+      padding: 4rem;
+      text-align: center;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.4em;
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .discord-btn span {
+        display: none;
+      }
+
+      .main-title {
+        font-size: 5rem;
+      }
+
+      .link-row h3 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="glass-nav">
+    <div class="nav-container">
+      <a href="/" class="nav-item">Home</a>
+      <a href="/#modules" class="nav-item">Modules</a>
+      <a href="/Projects.html" class="nav-item active">Labs</a>
+      <a href="https://discord.gg/USDMB6SEFp" target="_blank" class="nav-item">Discord</a>
+      <div class="nav-divider"></div>
+      <button class="nav-icon-btn" title="Search">🔍</button>
+      <button id="theme-toggle" class="nav-icon-btn" title="Toggle Theme">🌙</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="tagline">PeaceProjection presents</div>
+      <h1 class="main-title">Taqwa</h1>
+      <div class="tagline" style="color: var(--text-muted); letter-spacing: 0.1em;">A tool for digital discipline</div>
+    </section>
+
+    <section id="about">
+      <div class="reveal-box">
+        <span class="status-badge"><i>"and they plan, and Allah plans and Allah is the best planner"</i></span>
+        <h2>Why we built this</h2>
+        <p class="big-text">
+          Taqwa is not a conventional productivity suite or a habit tracker designed for the mass market; it is a
+          specialized digital instrument built as an act of resistance against the attention economy. Engineered by a
+          collective of young developers who grew up within addictive digital ecosystems, the system is designed to
+          protect the Muslim mind and restore focus where modern technology typically seeks to consume it. It operates
+          on the premise that human attention is a sacred trust (amanah) that should not be commodified by profit-driven
+          platforms.
+
+          The system focuses on the biological and spiritual reality of addiction by implementing habit-interruption
+          modules that stop compulsive digital loops before they take root in the heart. Unlike mainstream wellness apps
+          that utilize dopamine-driven "streaks" or push notifications to ensure engagement, Taqwa is built with a
+          minimalist, non-manipulative philosophy. It respects the user's intelligence by offering structure and
+          accountability without resorting to the very addictive psychological triggers it was built to combat. </p>
+      </div>
+    </section>
+
+    <section id="test">
+      <div class="reveal-box">
+        <span class="status-badge">CURRENT PHASE: BETA</span>
+        <h2>Help us test it</h2>
+        <p class="big-text">
+          Taqwa is still experimental. We need people to use the build, break things, and tell us what works. It’s raw,
+          but the logic is functional.
+        </p>
+        <a href="../Taqwa-1.02.apk" download="../Taqwa-1.02.apk" class="link-row" target="_blank">
+          <h3>Download APK</h3>
+          <span>Get the APK file to install↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="reveal-box">
+        <span class="status-badge">FEEDBACK</span>
+        <h2>Your thoughts</h2>
+        <p class="big-text">
+          If a feature helps you stay focused, let us know. If the app fails, report it. Your reviews help us make this
+          "will" stronger for the Ummah.
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSda4VU3a3yVoGxYe9rQWdYvyrggnwCW_rtnq6S6HCbqNkb-3w/viewform?usp=publish-editor" class="link-row"  target="_blank">
+          <h3>Submit a Review</h3>
+          <span>GOOGLE FORMS ↗</span>
+        </a>
+
+        <div class="collab-footer">
+          <h4>COMMUNITY & BUSINESS</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 2rem;">Join the team or report research errors.</p>
+          <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <a href="https://discord.gg/USDMB6SEFp" class="discord-btn"  target="_blank" style="padding: 12px 24px;">Join Discord</a>
+            <a href="mailto:peaceprojectioninfo@gmail.com" class="theme-btn" target="_blank" style="padding: 12px 24px;">Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      PEACE PROJECTION &copy; 2026 | ALL RIGHTS RESERVED 
+    </footer>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'light') {
+      html.setAttribute('data-theme', 'light');
+      if(themeToggle) themeToggle.textContent = '☀️';
+    }
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      const isLight = html.getAttribute('data-theme') === 'light';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-box').forEach(el => observer.observe(el));
+
+    /* ENERGETIC NEURAL WARP BACKGROUND */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let points = [];
+    let mouse = { x: -1000, y: -1000 };
+
+    function init() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      points = [];
+      const density = Math.floor((canvas.width * canvas.height) / 20000);
+      for (let i = 0; i < density; i++) {
+        points.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          ox: Math.random() * canvas.width, // original x
+          oy: Math.random() * canvas.height, // original y
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: (Math.random() - 0.5) * 1.5
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.strokeStyle = isLight ? 'rgba(138, 106, 42, 0.12)' : 'rgba(201, 168, 76, 0.18)';
+      ctx.lineWidth = 0.7;
+
+      points.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        // Interaction
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          p.x -= dx * 0.02;
+          p.y -= dy * 0.02;
+        }
+
+        for (let j = i + 1; j < points.length; j++) {
+          const p2 = points[j];
+          const distNodes = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (distNodes < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', init);
+    init(); animate();
+  </script>
+</body>
+
+</html>

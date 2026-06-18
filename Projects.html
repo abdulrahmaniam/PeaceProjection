@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Peace Projection</title>
+  <link rel="shortcut icon" href="./FavIcon.png.png" type="image/x-icon">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+  :root {
+  /* DARK MODE: "The Deep Forest" */
+  --bg: #050805;           /* Almost black, but with a hint of green */
+  --bg2: #0a0f0a;          /* Slightly lighter depth */
+  --text: #e0e6e0;         /* Soft white with a touch of mint */
+  --text-muted: #8a968a;   /* Muted sage */
+  --text-dim: #4a544a;     /* Darker sage for secondary details */
+  
+  --accent: #3dbd8a;       /* Your favorite green - used for primary hits */
+  --accent-dim: #2a7a5a;   /* Deep emerald for secondary elements */
+  --accent-glow: rgba(61, 189, 138, 0.15);
+  
+  --accent2: #7a9e7e;      /* Earthy sage */
+  --border: rgba(255, 255, 255, 0.05);
+  --border-accent: rgba(61, 189, 138, 0.3);
+  
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'Crimson Pro', Georgia, serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+
+[data-theme="light"] {
+  /* LIGHT MODE: "The Ivory Grove" */
+  --bg: #f7f9f7;           /* Very clean, cool off-white */
+  --bg2: #edf1ed;          /* Subtle depth for cards/containers */
+  --text: #0d1a14;         /* Deep Obsidian Green - THE key to readability */
+  --text-muted: #3d5c4d;   /* Dark forest muted text */
+  --text-dim: #708a7e;     /* Medium sage */
+  
+  --accent: #1b4332;       /* Strong, authoritative dark green */
+  --accent-dim: #2d6a4f;   /* Lighter, more vibrant forest green */
+  --accent2: #40916c;      /* Mid-tone green for variety */
+  --green: #1b4332;        /* Matching primary for consistency */
+  
+  --border: rgba(27, 67, 50, 0.1);
+  --border-accent: rgba(27, 67, 50, 0.2);
+  --accent-glow: rgba(27, 67, 50, 0.05);
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+    
+/* Nav menu */
+/* Positioning the Dock */
+
+
+   .glass-nav {
+  position: fixed;
+  top: 25px;
+  left: 50% !important; /* !important to override whatever is breaking it */
+  transform: translateX(-50%) !important;
+  z-index: 10000;
+  width: max-content;
+/* } */
+/* The outer wrapper should have ZERO background or blur */
+/* .glass-nav { */
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* The actual bar is the ONLY thing that should be glassy */
+.nav-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1) !important; 
+  backdrop-filter: blur(15px) saturate(50%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(50%) !important;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  /* This prevents the blur from 'leaking' out */
+  overflow: hidden; 
+/* } */
+/* .nav-container { */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    
+    /* 1. Use RGBA for transparency (0.1 is 10% opacity) */
+    background: rgba(255, 255, 255, 0.00001) !important; 
+    
+    /* 2. This creates the frost */
+    backdrop-filter: blur(15px) saturate(2%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(2%);
+    
+    /* 3. The border 'edge' makes it look like glass */
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 40px;
+    
+    /* 4. Shadow for depth */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* 
+.glass-nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The Apple-style Glass Container */
+/* .nav-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--bg-card); /* Slightly dark for contrast 
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 30px; 
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+} */
+
+
+/* Standard Links */
+.nav-item {
+  color: var(--text);
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover State */
+.nav-item:hover {
+  /* color: #fff; */
+  /* color: var(--text); */
+
+  background: var(--accent-glow);
+}
+
+/* Active State (The 'Focus' look) */
+.nav-item.active {
+  /* color: #fff; */
+  /* color: var(--text); */
+
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--border-card);
+}
+
+/* The Divider Line */
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--bg-card);
+  margin: 0 8px;
+}
+
+/* Action Icons */
+.nav-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  font-size: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+
+.nav-icon-btn:hover {
+  background: var(--bg-card);
+  transform: scale(1.1);
+}
+@media (max-width: 768px) {
+  .glass-nav {
+    top: 12px; /* Move it closer to the top to save vertical space */
+    width: 92%; /* Forces it to stay inside the screen boundaries */
+    max-width: 400px;
+  }
+
+  .nav-container {
+    gap: 2px; /* Tighten the gap so items don't push each other out */
+    padding: 6px 10px;
+    justify-content: space-between; /* Evenly distributes items across the small bar */
+  }
+
+  .nav-item {
+    font-size: 11px; /* Smaller text so everything fits on one line */
+    padding: 6px 8px; /* Shorter pills */
+  }
+
+  .nav-icon-btn {
+    padding: 6px;
+    font-size: 13px;
+  }
+
+  .nav-divider {
+    margin: 0 4px; /* Tiny divider space */
+  }
+}
+    /* DevelopmentLab Text*/
+.hero-title-container {
+  text-align: center;
+  margin-bottom: 1rem;
+  min-height: 4rem; /* Prevents layout jump when empty */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.typewriter-main {
+  font-family: var(--sans);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.typewriter-cursor {
+  font-family: var(--mono);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--accent);
+  margin-left: 4px;
+  font-weight: 300;
+}
+
+/* Gradiant Text*/
+.gradient-text-root {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  max-width: fit-content;
+  padding: 5px 10px;
+  border-radius: 1.25rem;
+  font-weight: 500;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+}
+
+.text-content {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* This matches the background-size logic from the React component */
+  background-size: 300% 100%; 
+}
+
+/* Optional Border Style */
+.gradient-text-root.with-border {
+  border: 1px solid var(--border-accent);
+}
+
+
+    /* THE CORRECT GOLDEN NEURAL BG */
+    #neural-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* TOPBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 200;
+      backdrop-filter: blur(10px);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      background: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-logo:hover {
+      color: var(--accent);
+      background: var(--bg2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--accent);
+    }
+
+    .nav-links a#themeToggle {
+      background: transparent;
+      border: none;
+      padding: 6px 10px;
+      font-size: 16px;
+    }
+
+    /* HERO */
+    .hero-section {
+      position: relative;
+      z-index: 10;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 9rem 2rem 2rem;
+      overflow: hidden;
+    }
+
+    #lf-hero {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #lf-hero canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .hero-ascii {
+      position: relative;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: clamp(0.3rem, 0.95vw, 0.56rem);
+      line-height: 1.15;
+      color: var(--accent);
+      opacity: 0;
+      white-space: pre;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+      animation: fadeIn 1.4s ease 0.3s forwards;
+    }
+
+    /* FALLING TEXT */
+    #ft-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 160px;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      animation: ft-delay 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes ft-delay {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    #ft-wrap.falling {
+      animation: none;
+      opacity: 1;
+    }
+
+    #ft-target {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.25;
+      color: var(--text);
+      display: inline-block;
+      user-select: none;
+      transition: color 0.6s ease;
+    }
+
+    #ft-target .word {
+      display: inline-block;
+      margin: 0 3px;
+    }
+
+    #ft-target .word.hl {
+      color: var(--accent2);
+      font-style: normal;
+      transition: color 0.6s ease;
+    }
+
+    #ft-canvas-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #ft-canvas-wrap canvas {
+      display: block;
+    }
+
+    .ft-hint {
+      position: relative;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-top: 0.4rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4rem;
+      opacity: 0;
+      animation: slideUp 1s ease 0.6s forwards;
+    }
+
+    .hero-sub::before {
+      content: '// ';
+      color: var(--accent-dim);
+    }
+
+    /* MAIN */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* SECTION MARKER */
+    .section-marker {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      margin-top: 5rem;
+    }
+
+    .section-marker .label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-marker .line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--border-accent), transparent);
+      transition: background 0.6s ease;
+    }
+
+    .section-marker .num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+    }
+
+    /* STEPPER */
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 0 2rem;
+    }
+
+    .step-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0.25rem;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--bg);
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .step:hover .step-dot {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .step-line {
+      width: 2px;
+      flex: 1;
+      min-height: 2rem;
+      background: var(--border-accent);
+      margin-top: 6px;
+      transition: background 0.6s ease;
+    }
+
+    .step-content {
+      padding-bottom: 4rem;
+    }
+
+    .step-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.4rem;
+      color: var(--text);
+    }
+
+    .step-heading em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .step-body {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.85;
+      /* color: #b8b4aa; */
+      font-weight: 300;
+    }
+
+    .step-body p {
+      margin-bottom: 1.1rem;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border-accent);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+      background: var(--accent-glow);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border-accent);
+      overflow: hidden;
+      transition: border-color 0.6s ease;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text);
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--text-dim);
+      transition: transform 0.3s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+    }
+
+    .faq-answer-inner {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      /* color: #908c82; */
+      padding-bottom: 1.6rem;
+      font-weight: 300;
+    }
+
+    /* PROJECT CARD */
+    .project-card {
+      position: relative;
+      border-radius: 6px;
+      padding: 2.5rem;
+      background: var(--bg2);
+      border: 1px solid var(--border-accent);
+      overflow: hidden;
+      animation: pulseGlow 3s ease-in-out infinite;
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(201, 168, 76, 0.08), 0 0 60px rgba(201, 168, 76, 0.03);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(201, 168, 76, 0.18), 0 0 80px rgba(201, 168, 76, 0.07);
+      }
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.6;
+    }
+
+    .card-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .status-text {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+
+    .card-version {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      margin-left: auto;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+
+    .card-subtitle {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .card-desc {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      line-height: 1.85;
+      /* color: #908c82; */
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .card-desc p {
+      margin-bottom: 1rem;
+    }
+
+    .card-desc p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-tag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--accent);
+      border: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .card-cta:hover {
+      background: #ddb84f;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201, 168, 76, 0.25);
+    }
+
+    /* SCROLL FLOAT */
+    .scroll-float {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .scroll-float.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+
+
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @media(max-width:640px) {
+      nav {
+        padding: 0 14px;
+      }
+
+      .hero-section {
+        padding: 7rem 1.2rem 1rem;
+      }
+
+      main {
+        padding: 0 1.2rem 4rem;
+      }
+
+      .step {
+        grid-template-columns: 40px 1fr;
+        gap: 0 1rem;
+      }
+
+      .project-card {
+        padding: 1.6rem;
+      }
+
+      .hero-ascii {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  
+ <nav class="glass-nav">
+  <div class="nav-container">
+    <a href="./index.html" class="nav-item">Home</a>
+    
+    <a href="index.html#modules" class="nav-item">Modules</a>
+    
+    <a href="./Projects.html" class="nav-item">Labs</a>
+    
+    <a href="https://discord.gg/USDMB6SEFp" target="_blank" class="nav-item">Discord</a>
+    
+    <div class="nav-divider"></div>
+    
+    <button class="nav-icon-btn" title="Search">🔍</button>
+    <button id="theme-toggle" class="nav-icon-btn" title="Toggle Theme">🌙</button>
+  </div>
+</nav>
+
+  <canvas id="neural-bg"></canvas>
+
+  <div class="hero-section">
+    <div id="lf-hero"></div>
+
+  <div class="hero-title-container">
+  <span id="typewriter-text" class="typewriter-main"></span>
+  <span id="typewriter-cursor" class="typewriter-cursor">|</span>
+</div>
+   <div class="gradient-text-root" id="gradient-root">
+  <div class="text-content" id="gradient-text">
+    What we build and why we build it.
+  </div>
+</div>
+   
+    <!-- <p class="hero-sub">Digital resistance for the Ummah. No ads. No trackers. No compromise.</p> -->
+  </div>
+
+  <main>
+    <div class="section-marker scroll-float">
+      <span class="label">Our Mission</span><span class="line"></span><span class="num">01</span>
+    </div>
+    <div class="step scroll-float">
+      <div class="step-indicator">
+        <div class="step-dot"></div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-tag">Strategic Objective</div>
+        <h2 class="step-heading">We write code as an <em>act of worship.</em></h2>
+        <div class="step-body">
+          <p>The mission is simple and it does not apologize for itself: build tools that protect the Muslim mind,
+            restore broken attention, and make it easier to remember Allah in a world designed to make you forget Him.
+          </p>
+          <p>This is not a startup. There is no exit plan. There is no Series A. The objective is not growth. The
+            objective is survival. The survival of focus. The survival of Iman. The survival of a generation that has
+            been engineered, from childhood, to be distracted, addicted, and hollow.</p>
+          <p>Every function we write, every interface we ship, every system we architect: it is a direct challenge to
+            the attention economy. We are not playing by its rules. We are building something that sits outside its
+            logic entirely.</p>
+          <p>The code is the mission. The mission is the code. And the code is for Allah.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-marker scroll-float">
+      <span class="label">About Us</span><span class="line"></span><span class="num">02</span>
+    </div>
+    <div class="step scroll-float">
+      <div class="step-indicator">
+        <div class="step-dot"></div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-tag">The Collective</div>
+        <h2 class="step-heading">We grew up <em>inside the trap.</em></h2>
+        <div class="step-body">
+          <p>We are young Muslim developers. We are not writing from the outside. We grew up with the scroll. We know
+            what it does to salah. We know what it does to sleep. We know the specific shame of reaching for your phone
+            before reaching for the Quran. We were there. We are still there, fighting our way out.</p>
+          <p>We talked about this problem for a long time. Among ourselves. In our heads. We complained about the apps,
+            the algorithms, the endless noise designed to colonize every quiet moment. And then one day we stopped
+            talking and opened our editors.</p>
+          <p>There are no investors behind us. No corporate structure. No mission statement written by a committee.
+            There is only a shared disgust at what these platforms have done to our generation, and a shared belief that
+            we have both the obligation and the skill to do something about it.</p>
+          <p>We build because we know the problem from the inside. That is the only credential that matters here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-marker scroll-float">
+      <span class="label">Why PeaceProjection</span><span class="line"></span><span class="num">03</span>
+    </div>
+    <div class="step scroll-float">
+      <div class="step-indicator">
+        <div class="step-dot"></div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-tag">Our Commitment</div>
+        <h2 class="step-heading">Free forever. <em>No conditions.</em></h2>
+        <div class="step-body">
+          <p>This platform has no trackers. It has no analytics that profile you. It does not sell your data. It does
+            not run ads. It does not have a premium tier that holds the real value hostage behind a paywall. There is no
+            business model you should be suspicious of, because there is no business.</p>
+          <p>We are aware of how strange this sounds. You have been trained by the internet to search for the catch.
+            There is no catch. The tools are free because we believe that a Muslim's attention should not be a
+            commodity. Your time on this earth is amanah. We refuse to monetize it.</p>
+          <p>PeaceProjection exists because the alternatives are worse than nothing. The wellness industry will sell you
+            a meditation app with push notifications and a subscription fee. The productivity industry will gamify your
+            habits and harvest the data. We will not do that. We would rather close the project than compromise its
+            integrity.</p>
+          <p>This is what we mean when we say we are building for the sake of Allah. It means we have nothing to gain
+            from your weakness. We want you to need us less, not more.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-marker scroll-float">
+      <span class="label">FAQ</span><span class="line"></span><span class="num">04</span>
+    </div>
+    <div class="faq-list scroll-float">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I use your work for my content?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes! This is work for Muslim ummah and it doesn't have any ownership by us. You
+            can use it if you want, but if you add reference that is appreciated as that might help them with other
+            problems as well.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Why is everything free? What do you actually get out of this?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Nothing that can be measured in money. We get the ajr. We get the clarity that
+            comes from building something clean, with clean intentions, for clean reasons. We are not interested in
+            building a brand. We are not interested in followers, clout, or recognition. We understand that to you, this
+            sounds naive. That is fine. We have made peace with building in obscurity. The work matters regardless of
+            who sees it.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do you handle feature requests?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We listen. We evaluate against one criterion: does this serve the mission, or
+            does it serve comfort? There is a difference. A feature that helps you remember Allah, protect your time,
+            and build real discipline: we will build it if we can. A feature that makes the app more engaging, more
+            social, more sticky: we will not. We are not trying to keep you in our ecosystem. If your request makes the
+            tool genuinely more useful without making it more addictive, submit it on Discord. We will take it
+            seriously.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Is this affiliated with any organization or institution?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No. We are independent. We are not affiliated with any masjid, Islamic
+            organization, dawah group, or political movement. We do not speak on behalf of Islam. We are Muslims who
+            write code. That is the full extent of our authority. Any tool we build should be evaluated on its merits,
+            not on any institutional endorsement we do not have.</div>
+        </div>
+</div>
+      
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I request a feature?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes! We believe that one mind of few minds cannot know and solve everything, so
+            any idea of requests are appreciated, you can email us at : peaceprojectioninfo@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>I found a Mistake - how do i correct you?</span><span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We appologize for it first of all, and we're humans and humans make mistakes, to get it fixed you can : <br> join discord and inform us <br> or <br> email us at: peaceprojectioninfo@gmail.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-marker scroll-float">
+      <span class="label">Projects</span><span class="line"></span><span class="num">05</span>
+    </div>
+    <div class="project-card scroll-float">
+      <div class="card-status">
+        <div class="status-dot"></div>
+        <span class="status-text">Live</span>
+        <span class="card-version">v1.0 - First Release</span>
+      </div>
+      <h2 class="card-title">Taqwa</h2>
+      <div class="card-subtitle">Digital Discipline System</div>
+      <div class="card-desc">
+        <p>This is not a habit tracker. It is not a productivity suite. It is not a wellness platform with a calming
+          color palette designed to make you feel good about doing nothing.</p>
+        <p>Taqwa is a system of discipline. It is built on the premise that your attention is sacred, that your time has
+          weight, and that you will answer for both. It gives you structure where your phone used to give you escape. It
+          holds you accountable without manipulating you. It does not send you notifications designed to pull you back
+          in. It does not reward streaks with dopamine badges. It respects you enough to be honest about what discipline
+          actually costs.</p>
+        <p>Version 1.0 is the foundation. The guard rails. The starting point for anyone who has decided that the way
+          they were living digitally was not working, and who wants something built with intention rather than
+          engagement metrics to help them do it differently.</p>
+        <p>Use it like a tool. Not like an app. There is a difference.</p>
+      </div>
+      <div class="card-meta">
+        <span class="meta-tag">No Trackers</span>
+        <span class="meta-tag">No Ads</span>
+        <span class="meta-tag">Free Forever</span>
+        <span class="meta-tag">Built for Focus</span>
+        <span class="meta-tag">Islam</span>
+        <span class="meta-tag">UNFILTERED</span>
+      </div>
+      <a href="/Projects/taqwa.html" class="card-cta">Access Taqwa &#8599;</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Peace Projection &mdash;</span> No ads. No trackers. No compromise.</p>
+  </footer>
+
+  <script>
+    /* ================================================================
+       GOLDEN NEURAL NETWORK BACKGROUND (Correct implementation)
+       ================================================================ */
+    (function () {
+      const canvas = document.getElementById('neural-bg');
+      const ctx = canvas.getContext('2d');
+      let points = [];
+      let mouse = { x: null, y: null };
+
+      function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        points = [];
+        // Standardizing point density
+        const count = Math.floor((canvas.width * canvas.height) / 15000);
+        for (let i = 0; i < count; i++) {
+          points.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+      window.addEventListener('resize', init);
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Gold color matched to --accent #c9a84c
+        ctx.strokeStyle = 'rgba(201, 168, 76, 0.15)';
+        ctx.lineWidth = 0.8;
+
+        points.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          points.forEach(p2 => {
+            let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 180) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          });
+
+          if (mouse.x) {
+            let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (mDist < 250) {
+              ctx.strokeStyle = 'rgba(201, 168, 76, 0.4)'; // Brighter on mouse hover
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+              ctx.strokeStyle = 'rgba(201, 168, 76, 0.15)'; // Reset
+            }
+          }
+        });
+        requestAnimationFrame(animate);
+      }
+
+      init();
+      animate();
+    })();
+
+    /* ================================================================
+       DevelopmentLab
+       ================================================================ */
+  (function initTextType() {
+  const textElement = document.getElementById('typewriter-text');
+  const cursorElement = document.getElementById('typewriter-cursor');
+  
+  const config = {
+    phrases: ["Development Lab", "Digital Resistance", "Built for the Ummah"],
+    typingSpeed: 75,
+    deletingSpeed: 40,
+    pauseDuration: 2000,
+    loop: true
+  };
+
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  // 1. Cursor Blinking Animation (Manual GSAP-style)
+  function blinkCursor() {
+    cursorElement.style.opacity = cursorElement.style.opacity === "0" ? "1" : "0";
+    setTimeout(blinkCursor, 500);
+  }
+  blinkCursor();
+
+  // 2. Typing Logic
+  function type() {
+    const currentPhrase = config.phrases[phraseIndex];
+    
+    if (isDeleting) {
+      // Deleting text
+      textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      // Typing text
+      textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    // Logic for switching states
+    let typeSpeed = isDeleting ? config.deletingSpeed : config.typingSpeed;
+
+    if (!isDeleting && charIndex === currentPhrase.length) {
+      // Finished typing a phrase
+      typeSpeed = config.pauseDuration;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      // Finished deleting a phrase
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % config.phrases.length;
+      typeSpeed = 500; // Small delay before typing next word
+    }
+
+    setTimeout(type, typeSpeed);
+  }
+
+  // Start the engine
+  setTimeout(type, 1000);
+})();
+    /* ================================================================
+       Gradiant TEXT — 
+       ================================================================ */
+   (function initGradientText() {
+  const textEl = document.getElementById('gradient-text');
+  const colors = ["#c9a84c", "#e8e6e0", "#c9a84c"]; // Gold -> White -> Gold
+  const animationSpeed = 3; // Seconds
+  
+  // Setup the gradient string
+  const gradientColors = [...colors, colors[0]].join(', ');
+  textEl.style.backgroundImage = `linear-gradient(to right, ${gradientColors})`;
+
+  let start = null;
+  let paused = false;
+  let elapsedBeforePause = 0;
+
+  function animate(timestamp) {
+    if (!start) start = timestamp;
+    if (paused) return;
+
+    const runtime = (timestamp - start) + elapsedBeforePause;
+    const duration = animationSpeed * 1000;
+    
+    // Yoyo logic: 0 -> 100 -> 0
+    const fullCycle = duration * 2;
+    const cycleTime = runtime % fullCycle;
+    let progress;
+
+    if (cycleTime < duration) {
+      progress = (cycleTime / duration) * 100;
+    } else {
+      progress = 100 - ((cycleTime - duration) / duration) * 100;
+    }
+
+    textEl.style.backgroundPosition = `${progress}% 50%`;
+    requestAnimationFrame(animate);
+  }
+
+  // Hover to pause logic
+  textEl.parentElement.addEventListener('mouseenter', () => {
+    // Optional: paused = true; 
+  });
+  textEl.parentElement.addEventListener('mouseleave', () => {
+    // Optional: paused = false; requestAnimationFrame(animate);
+  });
+
+  requestAnimationFrame(animate);
+})();
+    /* ================================================================
+       SCROLL FLOAT + FAQ + THEME
+       ================================================================ */
+    const sfIO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); sfIO.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.scroll-float').forEach(el => sfIO.observe(el));
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item'), open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    }
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'light') {
+      html.setAttribute('data-theme', 'light');
+      if(themeToggle) themeToggle.textContent = '☀️';
+    }
+
+    themeToggle?.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      const isLight = html.getAttribute('data-theme') === 'light';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+
+</html>
